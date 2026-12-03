@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any, Awaitable, Callable, Dict
 from zoneinfo import ZoneInfo
 
+from aiohttp import web
 from aiogram import BaseMiddleware, Bot, Dispatcher, F
 from aiogram.filters import Command, CommandStart
 from aiogram.types import (
@@ -526,9 +527,21 @@ async def daily_notification_loop(bot: Bot) -> None:
         await asyncio.sleep(25)
 
 
+async def start_health_server() -> None:
+    app = web.Application()
+    app.router.add_get("/", lambda _req: web.Response(text="DarsBot is running!"))
+    runner = web.AppRunner(app)
+    await runner.setup()
+    port = int(os.getenv("PORT", "8080"))
+    site = web.TCPSite(runner, "0.0.0.0", port)
+    await site.start()
+    logger.info("Health server %s-portda ishga tushdi.", port)
+
+
 async def main() -> None:
     if not BOT_TOKEN:
-        raise RuntimeError("BOT_TOKEN topilmadi. .env faylini tekshiring.")
+        raise RuntimeError("BOT_TOKEN topilmadi. Render Environment bo'limiga BOT_TOKEN kiriting!")
+    await start_health_server()
     bot = Bot(token=BOT_TOKEN)
     asyncio.create_task(daily_notification_loop(bot))
     await dp.start_polling(bot)
