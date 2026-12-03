@@ -1,0 +1,2922 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>DarsBot — Dasturlash Tillari va Startap Loyihalar</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    * { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; box-sizing: border-box; }
+    code, pre { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
+    body {
+      background: radial-gradient(circle at top right, #132a2e 0%, #0b1118 48%, #070b10 100%);
+      color: #f1f5f9;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .glass-panel {
+      background: rgba(15, 23, 34, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .nav-pill.active {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 20px -4px rgba(16, 185, 129, 0.45);
+    }
+    .progress-ring {
+      transition: stroke-dashoffset 0.5s ease;
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+    .fade-in { animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.25); border-radius: 999px; }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+  <div class="max-w-3xl mx-auto px-4 pt-4 pb-16">
+    <!-- Top Header -->
+    <header class="flex items-center justify-between gap-3 mb-5">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-500/20">
+          <i data-lucide="code-2" class="w-6 h-6 text-white"></i>
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white leading-tight">DarsBot</h1>
+          <p id="userGreeting" class="text-xs text-slate-400">Dasturlash tillari (O'zbekcha)</p>
+        </div>
+      </div>
+
+      <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs font-semibold">
+        <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+        <span>Shaxsiy</span>
+      </span>
+    </header>
+
+    <!-- Navigation (3 tabs: Asosiy, Darslik, Fokus) -->
+    <nav class="glass-panel rounded-2xl p-1.5 grid grid-cols-3 gap-1 mb-6" aria-label="Asosiy bo'limlar">
+      <button type="button" data-tab="home" class="nav-pill active flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs sm:text-sm font-medium text-slate-300 hover:text-white transition">
+        <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+        <span>Asosiy</span>
+      </button>
+      <button type="button" data-tab="lessons" class="nav-pill flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs sm:text-sm font-medium text-slate-300 hover:text-white transition">
+        <i data-lucide="book-open" class="w-4 h-4"></i>
+        <span>Darslik</span>
+      </button>
+      <button type="button" data-tab="timer" class="nav-pill flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs sm:text-sm font-medium text-slate-300 hover:text-white transition">
+        <i data-lucide="timer" class="w-4 h-4"></i>
+        <span>Fokus</span>
+      </button>
+    </nav>
+
+    <!-- TAB 1: ASOSIY -->
+    <section id="tab-home" class="tab-panel fade-in space-y-5">
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-950/90 via-slate-900 to-teal-950/80 border border-emerald-500/20 p-5 sm:p-6">
+        <div class="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div class="space-y-1.5">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/25 text-emerald-300 text-[11px] font-semibold uppercase tracking-wider">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+              W3Schools O'zbekcha
+            </span>
+            <h2 class="text-xl sm:text-2xl font-bold text-white">Dasturlash 0 dan</h2>
+            <p class="text-sm text-slate-300 max-w-md">
+              W3Schools asosida dasturlash tillari, amaliy kodlar va 0 dan oxirigacha startap loyihalar bitta joyda.
+            </p>
+          </div>
+          <button type="button" id="continueLessonBtn"
+            class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 text-sm font-bold transition shadow-lg shadow-emerald-500/20">
+            <i data-lucide="play" class="w-4 h-4"></i>
+            <span id="continueLessonLabel">Darsni boshlash</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Stats -->
+      <div class="grid grid-cols-3 gap-3">
+        <div class="glass-panel rounded-2xl p-4">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs text-slate-400 font-medium">Jami darslar</span>
+            <i data-lucide="layers" class="w-4 h-4 text-emerald-400"></i>
+          </div>
+          <p id="statTotalLessons" class="text-2xl font-bold text-white">160</p>
+          <p class="text-[11px] text-slate-500 mt-0.5">Darslar va startaplar</p>
+        </div>
+        <div class="glass-panel rounded-2xl p-4">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs text-slate-400 font-medium">Tugatilgan</span>
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-sky-400"></i>
+          </div>
+          <p id="statDoneLessons" class="text-2xl font-bold text-white">0</p>
+          <p class="text-[11px] text-slate-500 mt-0.5">O'zlashtirilgan</p>
+        </div>
+        <div class="glass-panel rounded-2xl p-4">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs text-slate-400 font-medium">Fokus vaqti</span>
+            <i data-lucide="clock" class="w-4 h-4 text-amber-400"></i>
+          </div>
+          <p id="statFocusMinutes" class="text-2xl font-bold text-white">0 <span class="text-xs font-normal text-slate-400">daq</span></p>
+          <p class="text-[11px] text-slate-500 mt-0.5">Bugungi sessiyalar</p>
+        </div>
+      </div>
+
+      <!-- Overall Progress -->
+      <div class="glass-panel rounded-2xl p-4 sm:p-5">
+        <div class="flex items-center justify-between mb-2.5">
+          <div class="flex items-center gap-2">
+            <i data-lucide="trending-up" class="w-4 h-4 text-emerald-400"></i>
+            <span class="text-sm font-semibold text-white">Umumiy progress</span>
+          </div>
+          <span id="overallProgressPct" class="text-sm font-bold text-emerald-400">0%</span>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-slate-800 overflow-hidden">
+          <div id="overallProgressBar" class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- 2 Courses Quick Cards -->
+      <div class="space-y-3">
+        <h3 class="text-sm font-semibold text-slate-200">Darslikni tanlang</h3>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <button type="button" data-action="open-course" data-course="c"
+            class="glass-panel text-left rounded-2xl p-4 hover:border-emerald-500/45 transition group">
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-0.5 rounded-md bg-sky-500/15 text-sky-300 text-xs font-bold">C Tili</span>
+              <span id="homeCProgress" class="text-xs font-semibold text-slate-400">0 / 34 dars</span>
+            </div>
+            <h4 class="text-base font-bold text-white group-hover:text-emerald-300 transition">C Dasturlash Tili</h4>
+            <p class="text-xs text-slate-400 mt-1">Sintaksis, massivlar, ko'rsatkichlar, struktura va xotira.</p>
+          </button>
+
+          <button type="button" data-action="open-course" data-course="python"
+            class="glass-panel text-left rounded-2xl p-4 hover:border-emerald-500/45 transition group">
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-0.5 rounded-md bg-amber-500/15 text-amber-300 text-xs font-bold">Python</span>
+              <span id="homePyProgress" class="text-xs font-semibold text-slate-400">0 / 31 dars</span>
+            </div>
+            <h4 class="text-base font-bold text-white group-hover:text-emerald-300 transition">Python Dasturlash Tili</h4>
+            <p class="text-xs text-slate-400 mt-1">Asoslar, OOP, Telegram bot va HTML saytdan buyurtma olish.</p>
+          </button>
+
+          <button type="button" data-action="open-course" data-course="html"
+            class="glass-panel text-left rounded-2xl p-4 hover:border-emerald-500/45 transition group">
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-0.5 rounded-md bg-rose-500/15 text-rose-300 text-xs font-bold">HTML</span>
+              <span id="homeHtmlProgress" class="text-xs font-semibold text-slate-400">0 / 25 dars</span>
+            </div>
+            <h4 class="text-base font-bold text-white group-hover:text-emerald-300 transition">HTML &amp; Kiyim Do'koni</h4>
+            <p class="text-xs text-slate-400 mt-1">HTML asoslari va xarid xabarini botga yuboruvchi sayt.</p>
+          </button>
+
+          <button type="button" data-action="open-course" data-course="css"
+            class="glass-panel text-left rounded-2xl p-4 hover:border-emerald-500/45 transition group">
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-0.5 rounded-md bg-violet-500/15 text-violet-300 text-xs font-bold">CSS</span>
+              <span id="homeCssProgress" class="text-xs font-semibold text-slate-400">0 / 25 dars</span>
+            </div>
+            <h4 class="text-base font-bold text-white group-hover:text-emerald-300 transition">CSS &amp; Do'kon Dizayni</h4>
+            <p class="text-xs text-slate-400 mt-1">Flexbox, Grid, animatsiya va kiyim do'konini bezash.</p>
+          </button>
+
+          <button type="button" data-action="open-course" data-course="js"
+            class="glass-panel text-left rounded-2xl p-4 hover:border-emerald-500/45 transition group">
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-0.5 rounded-md bg-yellow-500/15 text-yellow-300 text-xs font-bold">JavaScript</span>
+              <span id="homeJsProgress" class="text-xs font-semibold text-slate-400">0 / 25 dars</span>
+            </div>
+            <h4 class="text-base font-bold text-white group-hover:text-emerald-300 transition">JavaScript &amp; Do'kon Mantiqi</h4>
+            <p class="text-xs text-slate-400 mt-1">DOM, Fetch API va kiyim do'koni savat mantiqi.</p>
+          </button>
+
+          <button type="button" data-action="open-course" data-course="dart"
+            class="glass-panel text-left rounded-2xl p-4 hover:border-emerald-500/45 transition group">
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300 text-xs font-bold">Dart</span>
+              <span id="homeDartProgress" class="text-xs font-semibold text-slate-400">0 / 20 dars</span>
+            </div>
+            <h4 class="text-base font-bold text-white group-hover:text-emerald-300 transition">Dart &amp; Mobil Startap</h4>
+            <p class="text-xs text-slate-400 mt-1">Null Safety, OOP, Async va Flutter/Dart do'kon dvigateli.</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: DARSLIK (Course Selector + Lessons + VS Code inside Darslik) -->
+    <section id="tab-lessons" class="tab-panel hidden fade-in space-y-4">
+      <!-- Darslik Tanlash -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+        <button type="button" data-course-btn="c"
+          class="course-select-btn glass-panel rounded-2xl p-3 text-left border-2 transition">
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-xs sm:text-sm font-bold text-white truncate">C Tili</span>
+            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 shrink-0">34</span>
+          </div>
+          <p id="tabCSub" class="text-[11px] text-slate-400 mt-1 truncate">0 / 34</p>
+        </button>
+
+        <button type="button" data-course-btn="python"
+          class="course-select-btn glass-panel rounded-2xl p-3 text-left border-2 transition">
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-xs sm:text-sm font-bold text-white truncate">Python</span>
+            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 shrink-0">31</span>
+          </div>
+          <p id="tabPySub" class="text-[11px] text-slate-400 mt-1 truncate">0 / 31</p>
+        </button>
+
+        <button type="button" data-course-btn="html"
+          class="course-select-btn glass-panel rounded-2xl p-3 text-left border-2 transition">
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-xs sm:text-sm font-bold text-white truncate">HTML</span>
+            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-300 shrink-0">25</span>
+          </div>
+          <p id="tabHtmlSub" class="text-[11px] text-slate-400 mt-1 truncate">0 / 25</p>
+        </button>
+
+        <button type="button" data-course-btn="css"
+          class="course-select-btn glass-panel rounded-2xl p-3 text-left border-2 transition">
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-xs sm:text-sm font-bold text-white truncate">CSS</span>
+            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-violet-500/15 text-violet-300 shrink-0">25</span>
+          </div>
+          <p id="tabCssSub" class="text-[11px] text-slate-400 mt-1 truncate">0 / 25</p>
+        </button>
+
+        <button type="button" data-course-btn="js"
+          class="course-select-btn glass-panel rounded-2xl p-3 text-left border-2 transition">
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-xs sm:text-sm font-bold text-white truncate">JS</span>
+            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-yellow-500/15 text-yellow-300 shrink-0">25</span>
+          </div>
+          <p id="tabJsSub" class="text-[11px] text-slate-400 mt-1 truncate">0 / 25</p>
+        </button>
+
+        <button type="button" data-course-btn="dart"
+          class="course-select-btn glass-panel rounded-2xl p-3 text-left border-2 transition">
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-xs sm:text-sm font-bold text-white truncate">Dart</span>
+            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-300 shrink-0">20</span>
+          </div>
+          <p id="tabDartSub" class="text-[11px] text-slate-400 mt-1 truncate">0 / 20</p>
+        </button>
+      </div>
+
+      <!-- VS Code Setup Accordion INSIDE Darslik -->
+      <div class="glass-panel rounded-2xl overflow-hidden border border-slate-700/60">
+        <button type="button" id="toggleVscodePanelBtn"
+          class="w-full px-4 py-3 flex items-center justify-between gap-3 text-left hover:bg-slate-800/40 transition">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-xl bg-emerald-500/15 flex items-center justify-center text-emerald-400">
+              <i data-lucide="terminal-square" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <h3 class="text-xs sm:text-sm font-bold text-white">VS Code ga o'rnatish qo'llanmasi</h3>
+              <p class="text-[11px] text-slate-400">Bot va dars kodlarini ishga tushirish (EN / RU)</p>
+            </div>
+          </div>
+          <i id="vscodeChevron" data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform"></i>
+        </button>
+
+        <div id="vscodePanelBody" class="hidden border-t border-slate-800 p-4 space-y-3 bg-slate-950/40">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs text-slate-300 font-medium">VS Code interfeys tili:</span>
+            <div class="flex items-center gap-1 bg-slate-900 p-1 rounded-xl border border-slate-700/70">
+              <button type="button" data-vscode-lang="en" class="vscode-lang-btn px-2.5 py-1 rounded-lg text-xs font-bold transition">
+                Inglizcha (EN)
+              </button>
+              <button type="button" data-vscode-lang="ru" class="vscode-lang-btn px-2.5 py-1 rounded-lg text-xs font-bold transition">
+                Ruscha (RU)
+              </button>
+            </div>
+          </div>
+          <div id="vscodeStepsContainer" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- Filter & Search -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-1.5 glass-panel p-1 rounded-xl w-fit">
+          <button type="button" data-filter="all" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500 text-slate-950 transition">Barchasi</button>
+          <button type="button" data-filter="pending" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition">O'qilmagan</button>
+          <button type="button" data-filter="done" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition">Tugatilgan</button>
+        </div>
+
+        <div class="relative flex-1 sm:max-w-xs">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+          <input id="lessonSearchInput" type="text" placeholder="Mavzu qidirish..."
+            class="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-900/90 border border-slate-700/70 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition" />
+        </div>
+      </div>
+
+      <div id="lessonsContainer" class="space-y-5"></div>
+    </section>
+
+    <!-- TAB 3: FOKUS -->
+    <section id="tab-timer" class="tab-panel hidden fade-in">
+      <div class="glass-panel rounded-3xl p-6 sm:p-8 flex flex-col items-center text-center">
+        <div class="flex items-center gap-2 mb-6 bg-slate-900/80 p-1 rounded-xl border border-slate-800">
+          <button type="button" data-minutes="25" class="preset-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500 text-slate-950 transition">25 daq (Dars)</button>
+          <button type="button" data-minutes="15" class="preset-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition">15 daq (Amaliyot)</button>
+          <button type="button" data-minutes="5" class="preset-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition">5 daq (Tanaffus)</button>
+        </div>
+
+        <div class="relative w-52 h-52 flex items-center justify-center mb-6">
+          <svg class="w-52 h-52" viewBox="0 0 200 200">
+            <circle cx="100" cy="100" r="88" fill="none" stroke="rgba(148,163,184,0.12)" stroke-width="10" />
+            <circle id="timerRing" class="progress-ring" cx="100" cy="100" r="88" fill="none"
+              stroke="#10b981" stroke-width="10" stroke-linecap="round"
+              stroke-dasharray="552.92" stroke-dashoffset="0" />
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <span id="timerDisplay" class="text-4xl font-extrabold tracking-tight text-white tabular-nums">25:00</span>
+            <span id="timerStatusLabel" class="text-xs text-slate-400 mt-1">Boshlashga tayyor</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button type="button" id="timerToggleBtn"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 font-bold text-sm transition shadow-lg shadow-emerald-500/25">
+            <i data-lucide="play" class="w-4 h-4"></i>
+            <span>Boshlash</span>
+          </button>
+          <button type="button" id="timerResetBtn"
+            class="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-sm transition">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+            <span>Qayta</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Lesson Reader Modal -->
+  <div id="lessonModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/80 backdrop-blur-sm">
+    <div class="glass-panel w-full max-w-2xl max-h-[92vh] rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden fade-in">
+      <div class="flex items-center justify-between gap-3 px-5 py-4 border-b border-slate-800">
+        <div class="min-w-0">
+          <span id="modalModuleBadge" class="inline-block px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 text-[11px] font-semibold mb-1"></span>
+          <h3 id="modalLessonTitle" class="text-base sm:text-lg font-bold text-white truncate"></h3>
+        </div>
+        <button type="button" id="closeLessonModalBtn" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition shrink-0">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div id="modalBodyScroll" class="p-5 overflow-y-auto space-y-4">
+        <p id="modalExplanation" class="text-sm text-slate-200 leading-relaxed whitespace-pre-line"></p>
+
+        <div class="rounded-2xl overflow-hidden border border-slate-700/70 bg-slate-950">
+          <div class="flex items-center justify-between px-4 py-2 bg-slate-900 border-b border-slate-800">
+            <span id="modalCodeLangLabel" class="text-xs font-semibold text-slate-400">Kod namunasi</span>
+            <button type="button" id="copyCodeBtn" class="inline-flex items-center gap-1 text-xs font-medium text-emerald-400 hover:text-emerald-300 transition">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span>Nusxalash</span>
+            </button>
+          </div>
+          <pre id="modalCode" class="p-4 text-xs sm:text-sm text-emerald-300 overflow-x-auto leading-relaxed"></pre>
+        </div>
+
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4">
+          <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Natija (Output)</span>
+          <pre id="modalOutput" class="text-xs sm:text-sm text-amber-300 overflow-x-auto whitespace-pre-wrap"></pre>
+        </div>
+
+        <div class="rounded-2xl border border-emerald-500/20 bg-emerald-500/5 p-3.5 flex items-start gap-2.5">
+          <i data-lucide="lightbulb" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+          <p id="modalTip" class="text-xs text-slate-300 leading-relaxed"></p>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between gap-2 px-5 py-3.5 border-t border-slate-800 bg-slate-900/60">
+        <button type="button" id="modalToggleDoneBtn"
+          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition">
+        </button>
+        <div class="flex items-center gap-2">
+          <button type="button" id="modalPrevBtn" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-medium transition disabled:opacity-40">
+            Oldingi
+          </button>
+          <button type="button" id="modalNextBtn" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs sm:text-sm font-bold transition disabled:opacity-40">
+            Keyingi
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-semibold text-xs sm:text-sm shadow-xl"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'darsbot_courses_v2';
+      const CIRCUMFERENCE = 2 * Math.PI * 88;
+
+      const COURSES = {
+        c: {
+          name: "C Dasturlash Tili",
+          codeLabel: "C kod namunasi",
+          lessons: [
+            {
+              id: 1, module: "1-bo'lim: C Asoslari", title: "1. C Kirish (C Intro)",
+              summary: "C tili nima va nega uni o'rganish kerak?",
+              explanation: "C — 1972-yilda Dennis Ritchie tomonidan yaratilgan umumiy maqsadli va juda tez ishlaydigan dasturlash tili.\n\nOperatsion tizimlar (Windows, Linux), ma'lumotlar bazalari va mikrokontrollerlar aynan C da yozilgan. C ni bilsangiz, C++, Java, Python va C# tillarini o'rganish juda oson kechadi.",
+              code: `#include <stdio.h>\n\nint main() {\n  printf("Salom, C dasturlash tili!");\n  return 0;\n}`,
+              output: `Salom, C dasturlash tili!`,
+              tip: "C tili kompilatsiya qilinadigan til — kod yozilgach uni GCC kabi kompilyator yordamida mashina kodiga aylantiramiz."
+            },
+            {
+              id: 2, module: "1-bo'lim: C Asoslari", title: "2. Boshlash (C Get Started)",
+              summary: "Kompilyator va birinchi dasturni ishga tushirish",
+              explanation: "C dasturini kompyuterda ishlatish uchun 2 ta narsa kerak: kod muharriri (masalan, VS Code) va kompilyator (masalan, GCC).\n\nFayl kengaytmasi har doim .c bo'ladi (masalan: main.c). Terminalda gcc main.c -o main buyrug'i bilan ishga tushiriladi.",
+              code: `#include <stdio.h>\n\nint main() {\n  printf("Birinchi C dasturim tayyor!");\n  return 0;\n}`,
+              output: `Birinchi C dasturim tayyor!`,
+              tip: "Yuqoridagi VS Code qo'llanmasida C/C++ kengaytmasini o'rnatish ko'rsatilgan."
+            },
+            {
+              id: 3, module: "1-bo'lim: C Asoslari", title: "3. Sintaksis (C Syntax)",
+              summary: "#include, main() va return 0 tuzilishi",
+              explanation: "Har bir C dasturida asosiy tuzilma bo'ladi:\n• #include <stdio.h> — kiritish-chiqarish (printf, scanf) kutubxonasini ulaydi.\n• int main() — dastur aynan shu funksiyadan boshlanadi.\n• return 0; — dastur xatosiz tugaganini bildiradi.",
+              code: `#include <stdio.h>\n\nint main() {\n  printf("Sintaksis juda tushunarli!");\n  return 0;\n}`,
+              output: `Sintaksis juda tushunarli!`,
+              tip: "C tili katta-kichik harflarga sezgir (case-sensitive): main() bilan Main() bir xil emas."
+            },
+            {
+              id: 4, module: "1-bo'lim: C Asoslari", title: "4. Bayonotlar (C Statements)",
+              summary: "Buyruqlar va nuqta-vergul (;) qoidasi",
+              explanation: "Dasturdagi har bir bajariladigan buyruq bayonot (statement) deyiladi. C tilida har bir bayonot oxirida albatta nuqta-vergul (;) qo'yilishi shart.",
+              code: `#include <stdio.h>\n\nint main() {\n  printf("1-qadam\\n");\n  printf("2-qadam\\n");\n  printf("3-qadam");\n  return 0;\n}`,
+              output: `1-qadam\n2-qadam\n3-qadam`,
+              tip: "Agar satr oxirida ; belgisini unutsangiz, kompilyator xatolik beradi."
+            },
+            {
+              id: 5, module: "1-bo'lim: C Asoslari", title: "5. Chiqarish (C Output)",
+              summary: "printf() va yangi qator (\\n) belgilari",
+              explanation: "Ekranga matn chiqarish uchun printf() funksiyasi ishlatiladi. Yangi qatorga tushish uchun \\n, tabulyatsiya uchun \\t va qo'shtirnoq chiqarish uchun \\\" ishlatiladi.",
+              code: `#include <stdio.h>\n\nint main() {\n  printf("Salom!\\n");\n  printf("Men C o'rganyapman.\\tZo'r!");\n  return 0;\n}`,
+              output: `Salom!\nMen C o'rganyapman.\tZo'r!`,
+              tip: "Ikkita \\n\\n qo'ysangiz, qatorlar orasida bitta bo'sh satr qoladi."
+            },
+            {
+              id: 6, module: "1-bo'lim: C Asoslari", title: "6. Izohlar (C Comments)",
+              summary: "Bir qatorli // va ko'p qatorli /* ... */ izohlar",
+              explanation: "Izohlar kodni tushuntirish uchun yoziladi va dastur ishlashiga ta'sir qilmaydi. // bir qatorli, /* ... */ ko'p qatorli izoh uchun ishlatiladi.",
+              code: `#include <stdio.h>\n\nint main() {\n  // Bu bir qatorli izoh\n  printf("Izohlar ekranga chiqmaydi");\n  /* Ko'p qatorli izoh */\n  return 0;\n}`,
+              output: `Izohlar ekranga chiqmaydi`,
+              tip: "Murakkab joylarga // bilan qisqa izoh yozib keting."
+            },
+            {
+              id: 7, module: "1-bo'lim: C Asoslari", title: "7. O'zgaruvchilar (C Variables)",
+              summary: "int, float, char va format spetsifikatorlari",
+              explanation: "O'zgaruvchi — ma'lumot saqlaydigan xotira katakchasi.\n• int — butun son (%d)\n• float — kasr son (%f)\n• char — bitta belgi (%c)",
+              code: `#include <stdio.h>\n\nint main() {\n  int yosh = 20;\n  float ball = 95.5;\n  char daraja = 'A';\n  printf("Yosh: %d, Ball: %.1f, Daraja: %c", yosh, ball, daraja);\n  return 0;\n}`,
+              output: `Yosh: 20, Ball: 95.5, Daraja: A`,
+              tip: "O'zgaruvchi nomlari harf yoki _ bilan boshlanishi kerak."
+            },
+            {
+              id: 8, module: "1-bo'lim: C Asoslari", title: "8. Ma'lumot turlari (C Data Types)",
+              summary: "int, float, double, char, sizeof() va casting",
+              explanation: "double turi float ga qaraganda 2 barobar aniqroq kasr sonlarni saqlaydi (%lf). O'zgaruvchi hajmini sizeof() bilan tekshiramiz. (float) a / b — tur o'zgartirish (casting).",
+              code: `#include <stdio.h>\n\nint main() {\n  int a = 5, b = 2;\n  float natija = (float) a / b;\n  printf("Natija: %.2f\\n", natija);\n  printf("int hajmi: %zu bayt", sizeof(a));\n  return 0;\n}`,
+              output: `Natija: 2.50\nint hajmi: 4 bayt`,
+              tip: "5 / 2 butun bo'lishda 2 beradi, aniq 2.5 olish uchun (float) ga o'tkazing."
+            },
+            {
+              id: 9, module: "1-bo'lim: C Asoslari", title: "9. Konstantalar (C Constants)",
+              summary: "const bilan o'zgarmas qiymatlar yaratish",
+              explanation: "Agar o'zgaruvchi qiymati dastur davomida o'zgarmasligi kerak bo'lsa, oldidan const yoziladi.",
+              code: `#include <stdio.h>\n\nint main() {\n  const int BIR_SOAT = 60;\n  const float PI = 3.14;\n  printf("1 soat = %d daq, PI = %.2f", BIR_SOAT, PI);\n  return 0;\n}`,
+              output: `1 soat = 60 daq, PI = 3.14`,
+              tip: "Odatda konstantalar nomi KATTA_HARFLARDA yoziladi."
+            },
+            {
+              id: 10, module: "1-bo'lim: C Asoslari", title: "10. Operatorlar (C Operators)",
+              summary: "Arifmetik, taqqoslash va mantiqiy operatorlar",
+              explanation: "Arifmetik (+, -, *, /, %, ++, --), tayinlash (=, +=), taqqoslash (==, !=, >, <) va mantiqiy (&&, ||, !) operatorlar.",
+              code: `#include <stdio.h>\n\nint main() {\n  int x = 10, y = 3;\n  printf("Qoldiq: %d\\n", x % y);\n  printf("Kattami: %d", x > 5 && y < 5);\n  return 0;\n}`,
+              output: `Qoldiq: 1\nKattami: 1`,
+              tip: "Tenglikni tekshirish uchun = emas, ikkita == belgisini ishlating."
+            },
+            {
+              id: 11, module: "1-bo'lim: C Asoslari", title: "11. Mantiqiy qiymatlar (C Booleans)",
+              summary: "stdbool.h kutubxonasi: true va false",
+              explanation: "C tilida bool turini ishlatish uchun #include <stdbool.h> ulash kerak. true = 1, false = 0.",
+              code: `#include <stdio.h>\n#include <stdbool.h>\n\nint main() {\n  bool tayyor = true;\n  bool xato = false;\n  printf("Tayyor: %d, Xato: %d", tayyor, xato);\n  return 0;\n}`,
+              output: `Tayyor: 1, Xato: 0`,
+              tip: "bool qiymatlarni printf() da %d bilan chiqaramiz."
+            },
+            {
+              id: 12, module: "1-bo'lim: C Asoslari", title: "12. Shart operatorlari (C If...Else)",
+              summary: "if, else if, else va ternar (? :) operatori",
+              explanation: "Shart bajarilsa if bloki, aks holda else if yoki else bloki ishlaydi.",
+              code: `#include <stdio.h>\n\nint main() {\n  int ball = 85;\n  if (ball >= 90) {\n    printf("A'lo");\n  } else if (ball >= 70) {\n    printf("Yaxshi");\n  } else {\n    printf("Qoniqarli");\n  }\n  return 0;\n}`,
+              output: `Yaxshi`,
+              tip: "Birinchi to'g'ri chiqqan shart bajariladi va qolganlari tashlab ketiladi."
+            },
+            {
+              id: 13, module: "1-bo'lim: C Asoslari", title: "13. Switch operatori (C Switch)",
+              summary: "Ko'p variantli tanlovlar uchun switch...case",
+              explanation: "Aniq qiymatlarga qarab tanlashda switch qulay. Har bir case oxirida break; yozish shart.",
+              code: `#include <stdio.h>\n\nint main() {\n  int kun = 3;\n  switch (kun) {\n    case 1: printf("Dushanba"); break;\n    case 2: printf("Seshanba"); break;\n    case 3: printf("Chorshanba"); break;\n    default: printf("Boshqa kun");\n  }\n  return 0;\n}`,
+              output: `Chorshanba`,
+              tip: "default bloki hech bir case mos kelmaganda ishlaydi."
+            },
+            {
+              id: 14, module: "1-bo'lim: C Asoslari", title: "14. While sikli (C While Loop)",
+              summary: "while va do...while takrorlash sikllari",
+              explanation: "while shart rost bo'lib turguncha takrorlaydi. do...while avval kodni kamida 1 marta bajaradi.",
+              code: `#include <stdio.h>\n\nint main() {\n  int i = 1;\n  while (i <= 3) {\n    printf("%d ", i);\n    i++;\n  }\n  return 0;\n}`,
+              output: `1 2 3 `,
+              tip: "Hisoblagichni (i++) oshirishni unutsangiz, cheksiz siklga tushasiz."
+            },
+            {
+              id: 15, module: "1-bo'lim: C Asoslari", title: "15. For sikli (C For Loop)",
+              summary: "Aniq marta takrorlash uchun for sikli",
+              explanation: "Takrorlashlar soni ma'lum bo'lsa for (boshlanish; shart; qadam) ishlatiladi.",
+              code: `#include <stdio.h>\n\nint main() {\n  for (int i = 0; i < 5; i++) {\n    printf("%d ", i);\n  }\n  return 0;\n}`,
+              output: `0 1 2 3 4 `,
+              tip: "Massivlar bilan ishlashda for sikli eng qulay vositadir."
+            },
+            {
+              id: 16, module: "1-bo'lim: C Asoslari", title: "16. Break va Continue",
+              summary: "Siklni to'xtatish va qadamni o'tkazib yuborish",
+              explanation: "break sikldan chiqadi, continue esa joriy qadamni tashlab keyingisiga o'tadi.",
+              code: `#include <stdio.h>\n\nint main() {\n  for (int i = 1; i <= 5; i++) {\n    if (i == 3) continue;\n    if (i == 5) break;\n    printf("%d ", i);\n  }\n  return 0;\n}`,
+              output: `1 2 4 `,
+              tip: "3 tashlab ketildi (continue) va 5 da sikl to'xtadi (break)."
+            },
+            {
+              id: 17, module: "1-bo'lim: C Asoslari", title: "17. Massivlar (C Arrays)",
+              summary: "Bir o'lchamli va 2D massivlar",
+              explanation: "Massiv bir turdagi bir nechta qiymatni bitta nom ostida saqlaydi. Indekslash 0 dan boshlanadi.",
+              code: `#include <stdio.h>\n\nint main() {\n  int sonlar[] = {10, 20, 30, 40};\n  printf("Birinchi: %d\\n", sonlar[0]);\n  printf("Uchinchi: %d", sonlar[2]);\n  return 0;\n}`,
+              output: `Birinchi: 10\nUchinchi: 30`,
+              tip: "Uzunlikni topish: sizeof(sonlar) / sizeof(sonlar[0])."
+            },
+            {
+              id: 18, module: "1-bo'lim: C Asoslari", title: "18. Matnlar (C Strings)",
+              summary: "char massivlari va string.h funksiyalari",
+              explanation: "C da matn char massivi sifatida saqlanadi (%s). #include <string.h> orqali strlen, strcpy, strcat, strcmp ishlatiladi.",
+              code: `#include <stdio.h>\n#include <string.h>\n\nint main() {\n  char ism[20] = "Ali";\n  printf("Salom, %s! Uzunlik: %zu", ism, strlen(ism));\n  return 0;\n}`,
+              output: `Salom, Ali! Uzunlik: 3`,
+              tip: "Har bir C matni oxirida yashirin '\\0' belgisi turadi."
+            },
+            {
+              id: 19, module: "1-bo'lim: C Asoslari", title: "19. Foydalanuvchi kiritishi (User Input)",
+              summary: "scanf() va fgets() orqali ma'lumot olish",
+              explanation: "Klaviaturadan qiymat olish uchun scanf(\"%d\", &son) ishlatiladi. Bo'shliqli gaplar uchun fgets() qulay.",
+              code: `#include <stdio.h>\n\nint main() {\n  int yosh;\n  printf("Yoshingiz: ");\n  scanf("%d", &yosh);\n  printf("Siz %d yoshdasiz.", yosh);\n  return 0;\n}`,
+              output: `Yoshingiz: 21\nSiz 21 yoshdasiz.`,
+              tip: "Matn (%s) o'qiyotganda scanf da & belgisi qo'yilmaydi."
+            },
+            {
+              id: 20, module: "1-bo'lim: C Asoslari", title: "20. Xotira manzili (Memory Address)",
+              summary: "& operatori va %p spetsifikatori",
+              explanation: "O'zgaruvchining xotiradagi manzilini & belgisi va %p format spetsifikatori orqali ko'ramiz.",
+              code: `#include <stdio.h>\n\nint main() {\n  int son = 42;\n  printf("Manzil: %p", &son);\n  return 0;\n}`,
+              output: `Manzil: 0x7ffe5367e044`,
+              tip: "Manzil o'n oltilik (hexadecimal) sanoq tizimida chiqadi."
+            },
+            {
+              id: 21, module: "1-bo'lim: C Asoslari", title: "21. Ko'rsatkichlar (C Pointers)",
+              summary: "int* ptr va *ptr (dereference)",
+              explanation: "Ko'rsatkich (pointer) — boshqa o'zgaruvchining xotira manzilini saqlaydigan o'zgaruvchi. *ptr orqali manzildagi qiymat olinadi.",
+              code: `#include <stdio.h>\n\nint main() {\n  int son = 43;\n  int* ptr = &son;\n  printf("Qiymat: %d\\n", *ptr);\n  printf("Manzil: %p", ptr);\n  return 0;\n}`,
+              output: `Qiymat: 43\nManzil: 0x7ffe5367e044`,
+              tip: "Ko'rsatkichlar xotira bilan to'g'ridan-to'g'ri ishlash imkonini beradi."
+            },
+            {
+              id: 22, module: "2-bo'lim: Funksiyalar", title: "22. Funksiyalar (C Functions)",
+              summary: "Funksiya yaratish va uni chaqirish",
+              explanation: "Funksiya — faqat chaqirilganda ishlaydigan kod bloki. Qiymat qaytarmasa void bilan yoziladi.",
+              code: `#include <stdio.h>\n\nvoid salomBer() {\n  printf("Assalomu alaykum!\\n");\n}\n\nint main() {\n  salomBer();\n  return 0;\n}`,
+              output: `Assalomu alaykum!`,
+              tip: "Funksiyani main() dan oldin e'lon qiling."
+            },
+            {
+              id: 23, module: "2-bo'lim: Funksiyalar", title: "23. Parametrlar va Return",
+              summary: "Funksiyaga ma'lumot uzatish va natija qaytarish",
+              explanation: "Parametrlar qavs ichida beriladi, natija esa return orqali qaytariladi.",
+              code: `#include <stdio.h>\n\nint qoshish(int x, int y) {\n  return x + y;\n}\n\nint main() {\n  printf("Yig'indi: %d", qoshish(5, 8));\n  return 0;\n}`,
+              output: `Yig'indi: 13`,
+              tip: "Qaytariladigan qiymat funksiya turiga mos bo'lishi shart."
+            },
+            {
+              id: 24, module: "2-bo'lim: Funksiyalar", title: "24. Rekursiya (C Recursion)",
+              summary: "Funksiyaning o'zini o'zi chaqirishi",
+              explanation: "Rekursiya — funksiyaning o'z ichida o'zini chaqirish usuli.",
+              code: `#include <stdio.h>\n\nint yigindi(int k) {\n  if (k > 0) return k + yigindi(k - 1);\n  return 0;\n}\n\nint main() {\n  printf("Natija: %d", yigindi(5));\n  return 0;\n}`,
+              output: `Natija: 15`,
+              tip: "Rekursiyada albatta to'xtash sharti bo'lishi kerak."
+            },
+            {
+              id: 25, module: "2-bo'lim: Funksiyalar", title: "25. Matematik funksiyalar (C Math)",
+              summary: "math.h: sqrt, pow, ceil, floor",
+              explanation: "Matematik amallar uchun #include <math.h> ulanadi: sqrt() ildiz, pow() daraja, ceil() va floor() yaxlitlash.",
+              code: `#include <stdio.h>\n#include <math.h>\n\nint main() {\n  printf("Ildiz: %.0f\\n", sqrt(16));\n  printf("Daraja: %.0f", pow(2, 3));\n  return 0;\n}`,
+              output: `Ildiz: 4\nDaraja: 8`,
+              tip: "Linux/GCC da kompilyatsiyada -lm bayrog'i kerak bo'lishi mumkin."
+            },
+            {
+              id: 26, module: "3-bo'lim: Fayllar va Xotira", title: "26. Fayllar bilan ishlash (C Files)",
+              summary: "fopen, fprintf, fgets va fclose",
+              explanation: "Fayl yaratish, yozish (\"w\"), qo'shish (\"a\") va o'qish (\"r\") uchun FILE *fptr ishlatiladi.",
+              code: `#include <stdio.h>\n\nint main() {\n  FILE *fptr = fopen("dars.txt", "w");\n  fprintf(fptr, "Salom fayl!");\n  fclose(fptr);\n  printf("Fayl saqlandi.");\n  return 0;\n}`,
+              output: `Fayl saqlandi.`,
+              tip: "Ish tugagach har doim fclose(fptr) bilan yoping."
+            },
+            {
+              id: 27, module: "3-bo'lim: Fayllar va Xotira", title: "27. Strukturalar (C Structures)",
+              summary: "struct yordamida bir nechta turni birlashtirish",
+              explanation: "struct har xil turdagi (int, char, float) ma'lumotlarni bitta obyektga birlashtiradi.",
+              code: `#include <stdio.h>\n\nstruct Talaba {\n  int id;\n  char daraja;\n};\n\nint main() {\n  struct Talaba t1 = {101, 'A'};\n  printf("ID: %d, Daraja: %c", t1.id, t1.daraja);\n  return 0;\n}`,
+              output: `ID: 101, Daraja: A`,
+              tip: "Struktura a'zolariga nuqta (.) orqali murojaat qilinadi."
+            },
+            {
+              id: 28, module: "3-bo'lim: Fayllar va Xotira", title: "28. Enumlar (C Enums)",
+              summary: "enum — nomlangan konstantalar to'plami",
+              explanation: "enum o'zgarmas qiymatlar guruhini yaratadi va kodni o'qishni osonlashtiradi.",
+              code: `#include <stdio.h>\n\nenum Daraja { PAST = 1, ORTA, YUQORI };\n\nint main() {\n  enum Daraja holat = YUQORI;\n  printf("Daraja kodi: %d", holat);\n  return 0;\n}`,
+              output: `Daraja kodi: 3`,
+              tip: "PAST = 1 berilganda keyingilari avtomatik 2, 3 bo'ladi."
+            },
+            {
+              id: 29, module: "3-bo'lim: Fayllar va Xotira", title: "29. Xotira boshqaruvi (Memory Management)",
+              summary: "malloc, calloc, realloc va free",
+              explanation: "Dinamik xotira (#include <stdlib.h>): malloc() ajratadi, calloc() nolga tenglaydi, realloc() o'zgartiradi, free() bo'shatadi.",
+              code: `#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n  int *ptr = malloc(4 * sizeof(*ptr));\n  ptr[0] = 100;\n  printf("Qiymat: %d", ptr[0]);\n  free(ptr);\n  return 0;\n}`,
+              output: `Qiymat: 100`,
+              tip: "Ajratilgan xotirani ishlatib bo'lgach har doim free(ptr) qiling!"
+            },
+            {
+              id: 30, module: "4-bo'lim: Startap Loyiha (MiniBank C)", title: "30. Startap 1-qadam: Arxitektura va Struct",
+              summary: "MiniBank C Engine — ma'lumotlar modeli va menyu",
+              explanation: "Endi barcha C bilimlarimizni bitta real startap loyihaga — MiniBank C Engine (shaxsiy hamyon va hisob boshqaruv tizimi) ga birlashtiramiz.\n\n1-bosqichda har bir operatsiya (kirim, chiqim, izoh) uchun struct Tranzaksiya modelini tuzamiz.",
+              code: `#include <stdio.h>   // Kirish-chiqish (printf) kutubxonasi
+#include <string.h>  // Matnlar bilan ishlash kutubxonasi
+
+// Har bir moliyaviy amal uchun umumiy shablon (struktura)
+typedef struct {
+  int id;            // Tartib raqami
+  char tur[10];      // Amal turi: "KIRIM" yoki "CHIQIM"
+  double summa;      // Pul miqdori
+  char izoh[50];     // Qisqacha izoh
+} Tranzaksiya;
+
+int main() {
+  // Bitta namunaviy tranzaksiya yaratamiz
+  Tranzaksiya t = {1, "KIRIM", 500000.0, "Oylik maosh"};
+  // Ma'lumotlarni ekranga chiroyli chiqaramiz
+  printf("[%d] %s: %.0f so'm (%s)\n", t.id, t.tur, t.summa, t.izoh);
+  return 0;          // Dastur muvaffaqiyatli tugadi
+}`,
+              output: `[1] KIRIM: 500000 so'm (Oylik maosh)`,
+              tip: "typedef struct yozish kodni toza qiladi — keyin struct so'zisiz Tranzaksiya deb ishlataverasiz."
+            },
+            {
+              id: 31, module: "4-bo'lim: Startap Loyiha (MiniBank C)", title: "31. Startap 2-qadam: Dinamik Xotira (malloc/realloc)",
+              summary: "Cheksiz tranzaksiyalar uchun xotira boshqaruvi",
+              explanation: "Startapda foydalanuvchi nechta operatsiya kiritishini oldindan bilmaymiz. Shuning uchun oddiy massiv o'rniga malloc() va realloc() bilan o'sib boruvchi dinamik massiv yaratamiz.",
+              code: `#include <stdio.h>   // printf uchun
+#include <stdlib.h>  // malloc, realloc va free funksiyalari uchun
+
+typedef struct {
+  int id;
+  double summa;
+} Tranzaksiya;
+
+int main() {
+  int soni = 0;      // Hozircha nechta yozuv borligi
+  int sigim = 2;     // Boshlang'ich xotira sig'imi (2 ta yozuvga)
+  // Xotiradan 2 ta Tranzaksiya uchun joy ajratamiz
+  Tranzaksiya *royxat = malloc(sigim * sizeof(Tranzaksiya));
+
+  for (int i = 1; i <= 3; i++) {
+    // Agar joy to'lib qolsa, sig'imni 2 barobar kengaytiramiz
+    if (soni == sigim) {
+      sigim *= 2;
+      royxat = realloc(royxat, sigim * sizeof(Tranzaksiya));
+    }
+    // Yangi yozuvni massivga qo'shamiz
+    royxat[soni++] = (Tranzaksiya){i, i * 10000.0};
+  }
+  printf("Jami saqlandi: %d ta, Sig'im: %d\n", soni, sigim);
+  free(royxat);      // Ish tugagach xotirani bo'shatish shart!
+  return 0;
+}`,
+              output: `Jami saqlandi: 3 ta, Sig'im: 4`,
+              tip: "Xotira to'lganda sig'imni 2 barobar oshirish (sigim *= 2) eng tezkor professional usuldir."
+            },
+            {
+              id: 32, module: "4-bo'lim: Startap Loyiha (MiniBank C)", title: "32. Startap 3-qadam: Interaktiv Menyu va Balans",
+              summary: "while sikli, switch va hisob-kitob mantiqi",
+              explanation: "Endi foydalanuvchi terminalda 1-Kirim, 2-Chiqim, 3-Balans, 0-Chiqish buyruqlarini tanlay oladigan interaktiv boshqaruv siklini yozamiz.",
+              code: `#include <stdio.h>
+
+int main() {
+  double balans = 0;       // Boshlang'ich hisob 0 so'm
+  int tanlov = 1;          // Foydalanuvchi tanlovi (1-Kirim, 2-Chiqim)
+  double summa = 250000;   // Kiritilgan pul miqdori
+
+  // Tanlovga qarab tegishli amalni bajaramiz
+  switch (tanlov) {
+    case 1:                // 1 tanlansa — pul qo'shiladi
+      balans += summa;
+      printf("+%.0f qo'shildi. Balans: %.0f\n", summa, balans);
+      break;
+    case 2:                // 2 tanlansa — balans yetarlimi tekshiriladi
+      if (summa <= balans) { balans -= summa; }
+      else { printf("Mablag' yetarli emas!\n"); }
+      break;
+    default:               // Boshqa raqam bosilsa chiqadi
+      printf("Chiqish.\n");
+  }
+  return 0;
+}`,
+              output: `+250000 qo'shildi. Balans: 250000`,
+              tip: "Chiqim qilishdan oldin har doim summa <= balans shartini tekshiring."
+            },
+            {
+              id: 33, module: "4-bo'lim: Startap Loyiha (MiniBank C)", title: "33. Startap 4-qadam: Fayl Bazasi (Binar Saqlash)",
+              summary: "Ma'lumotlarni bank.dat faylida saqlash va o'qish",
+              explanation: "Dastur yopilganda ma'lumotlar o'chib ketmasligi uchun ularni diskka fwrite() bilan yozamiz va keyingi kirishda fread() bilan qayta yuklaymiz.",
+              code: `#include <stdio.h>
+
+typedef struct { int id; double summa; } Yozuv;
+
+int main() {
+  Yozuv y1 = {1, 150000.0}, y2;
+  // 1) Faylni binar yozish ("wb") rejimida ochamiz
+  FILE *f = fopen("bank.dat", "wb");
+  fwrite(&y1, sizeof(Yozuv), 1, f);  // y1 ma'lumotini diskka yozamiz
+  fclose(f);                         // Faylni yopamiz
+
+  // 2) Faylni binar o'qish ("rb") rejimida qayta ochamiz
+  f = fopen("bank.dat", "rb");
+  fread(&y2, sizeof(Yozuv), 1, f);   // Diskdan o'qib y2 ga yuklaymiz
+  fclose(f);
+  printf("Fayldan o'qildi -> ID: %d, Summa: %.0f\n", y2.id, y2.summa);
+  return 0;
+}`,
+              output: `Fayldan o'qildi -> ID: 1, Summa: 150000`,
+              tip: "Binar fayllar (wb/rb) oddiy matn fayllariga qaraganda ancha tez va ixcham saqlanadi."
+            },
+            {
+              id: 34, module: "4-bo'lim: Startap Loyiha (MiniBank C)", title: "34. Startap 5-qadam: Yakuniy Tayyor Tizim",
+              summary: "Xavfsizlik, xatolarni tekshirish va kompilyatsiya",
+              explanation: "Yakuniy bosqichda pointerlar NULL emasligini, fayl ochilganini tekshiramiz va dasturni -Wall -O2 bayroqlari bilan professional darajada kompilyatsiya qilamiz: gcc minibank.c -O2 -Wall -o minibank",
+              code: `#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+  // Avval eski baza fayli bor-yo'qligini tekshiramiz
+  FILE *f = fopen("bank.dat", "rb");
+  if (f == NULL) {
+    // Agar fayl topilmasa, dastur qulamasdan yangisini yaratadi
+    printf("Yangi baza yaratilmoqda...\n");
+  } else {
+    // Fayl mavjud bo'lsa, xavfsiz yopib ishni davom ettiramiz
+    fclose(f);
+    printf("Baza muvaffaqiyatli ulandi!\n");
+  }
+  printf("MiniBank C Engine ishga tayyor!");
+  return 0;
+}`,
+              output: `Yangi baza yaratilmoqda...
+MiniBank C Engine ishga tayyor!`,
+              tip: "Tabriklaymiz! Siz C tilida 0 dan fayl bazali va dinamik xotirali startap tizimni yakunladingiz."
+            }
+          ]
+        },
+
+        python: {
+          name: "Python Dasturlash Tili",
+          codeLabel: "Python kod namunasi",
+          lessons: [
+            {
+              id: 1, module: "1-bo'lim: Python Asoslari", title: "1. Python Kirish (Python Intro)",
+              summary: "Python nima va qayerlarda ishlatiladi?",
+              explanation: "Python — 1991-yilda Guido van Rossum tomonidan yaratilgan, o'qilishi juda oson va kuchli dasturlash tili.\n\nU sun'iy intellekt (AI), Telegram botlar, veb-saytlar (Django/FastAPI), ma'lumotlar tahlili va avtomatlashtirishda keng qo'llaniladi.",
+              code: `print("Salom, Python dunyosi!")`,
+              output: `Salom, Python dunyosi!`,
+              tip: "Python da satr oxiriga nuqta-vergul (;) qo'yish shart emas!"
+            },
+            {
+              id: 2, module: "1-bo'lim: Python Asoslari", title: "2. Boshlash (Get Started)",
+              summary: "Python o'rnatish va .py faylini ishga tushirish",
+              explanation: "Kompyuterda Python borligini tekshirish uchun terminalda python --version buyrug'ini yozamiz. Python fayllari .py kengaytmasi bilan saqlanadi va python fayl.py buyrug'i bilan ishga tushiriladi.",
+              code: `import sys\nprint("Python versiyasi:", sys.version.split()[0])`,
+              output: `Python versiyasi: 3.12.0`,
+              tip: "VS Code da Python kodini yuqori o'ng burchakdagi ▶ (Run) tugmasi bilan ham ishlatish mumkin."
+            },
+            {
+              id: 3, module: "1-bo'lim: Python Asoslari", title: "3. Sintaksis (Python Syntax)",
+              summary: "Indentatsiya (bo'sh joy tashlash) qoidasi",
+              explanation: "Boshqa tillarda bloklar { } qavslar bilan ajratilsa, Python da 4 ta bo'sh joy (indentation) ishlatiladi. Bo'sh joy xato tashlansa, dastur IndentationError beradi.",
+              code: `if 5 > 2:\n    print("Besh ikkidan katta!")`,
+              output: `Besh ikkidan katta!`,
+              tip: "VS Code da Tab tugmasini bossangiz, avtomatik 4 ta bo'sh joy tashlaydi."
+            },
+            {
+              id: 4, module: "1-bo'lim: Python Asoslari", title: "4. Izohlar (Python Comments)",
+              summary: "# bir qatorli va ko'p qatorli izohlar",
+              explanation: "Izohlar # belgisi bilan boshlanadi. Ko'p qatorli izoh uchun har bir qatorga # qo'yish yoki uchta qo'shtirnoq \"\"\" ... \"\"\" ishlatish mumkin.",
+              code: `# Bu bir qatorli izoh\nprint("Salom!")\n"""\nBu ko'p qatorli\nizoh namunasi\n"""`,
+              output: `Salom!`,
+              tip: "Kod ichida # dan keyingi yozuvlar dastur tomonidan o'qilmaydi."
+            },
+            {
+              id: 5, module: "1-bo'lim: Python Asoslari", title: "5. O'zgaruvchilar (Variables)",
+              summary: "Dinamik tiplash va bir nechta qiymat berish",
+              explanation: "Python da o'zgaruvchi turini oldindan yozish shart emas — qiymat berilganda o'zi aniqlaydi. Bitta qatorda bir nechta o'zgaruvchiga qiymat berish ham mumkin.",
+              code: `ism = "Aziz"\nyosh = 22\nx, y = 10, 20\nprint(ism, yosh, x + y)`,
+              output: `Aziz 22 30`,
+              tip: "O'zgaruvchi nomida bo'sh joy bo'lmasligi kerak — o'rniga _ (snake_case) ishlating."
+            },
+            {
+              id: 6, module: "1-bo'lim: Python Asoslari", title: "6. Ma'lumot turlari (Data Types)",
+              summary: "str, int, float, bool, list, dict va type()",
+              explanation: "Asosiy turlar:\n• str — matn\n• int — butun son\n• float — kasr son\n• bool — True/False\n• list — ro'yxat []\n• dict — lug'at {}\nTurini bilish uchun type() funksiyasi ishlatiladi.",
+              code: `x = 15\ny = "Python"\nprint(type(x))\nprint(type(y))`,
+              output: `<class 'int'>\n<class 'str'>`,
+              tip: "type(x) orqali istalgan o'zgaruvchining turini tekshira olasiz."
+            },
+            {
+              id: 7, module: "1-bo'lim: Python Asoslari", title: "7. Sonlar va Casting",
+              summary: "int(), float(), str() va random moduli",
+              explanation: "Bir turni boshqasiga o'tkazish casting deyiladi: int('5') -> 5, str(10) -> '10'. Tasodifiy son olish uchun random moduli ishlatiladi.",
+              code: `import random\nson = int("25") + 5\nprint("Yig'indi:", son)\nprint("Tasodifiy (1-10):", random.randint(1, 10))`,
+              output: `Yig'indi: 30\nTasodifiy (1-10): 7`,
+              tip: "Matn ichidagi raqamni hisoblashdan oldin albatta int() yoki float() ga o'tkazing."
+            },
+            {
+              id: 8, module: "1-bo'lim: Python Asoslari", title: "8. Matnlar (Python Strings)",
+              summary: "Kesish [0:5], metodlar va f-string",
+              explanation: "Python da matnlar bilan ishlash juda qulay: upper(), lower(), strip(), replace(), split(). Eng qulay formatlash usuli — f-string: f\"Salom, {ism}!\".",
+              code: `matn = "  salom python  "\ntozalangan = matn.strip().upper()\nprint(f"Natija: {tozalangan}")\nprint("Kesish:", tozalangan[0:5])`,
+              output: `Natija: SALOM PYTHON\nKesish: SALOM`,
+              tip: "f-string (f\"...\") matn ichiga o'zgaruvchilarni qo'yishning eng tezkor usulidir."
+            },
+            {
+              id: 9, module: "1-bo'lim: Python Asoslari", title: "9. Mantiqiy qiymatlar (Booleans)",
+              summary: "True, False va bool() tekshiruvi",
+              explanation: "Taqqoslash natijasi har doim True yoki False qaytaradi. Bo'sh matn \"\", 0 va [] qiymatlari False hisoblanadi.",
+              code: `print(10 > 9)\nprint(10 == 5)\nprint(bool("Salom"))`,
+              output: `True\nFalse\nTrue`,
+              tip: "Python da True va False katta harf bilan boshlanadi."
+            },
+            {
+              id: 10, module: "1-bo'lim: Python Asoslari", title: "10. Operatorlar (Operators)",
+              summary: "// (butun bo'lish), ** (daraja), and, or, in",
+              explanation: "Python dagi foydali operatorlar:\n• ** — darajaga ko'tarish (2 ** 3 = 8)\n• // — butun bo'lish (7 // 2 = 3)\n• and, or, not — mantiqiy\n• in — ichida bormi?",
+              code: `print(2 ** 4)\nprint(7 // 2)\nprint("py" in "python")`,
+              output: `16\n3\nTrue`,
+              tip: "in operatori matn yoki ro'yxat ichida element borligini bir zumda tekshiradi."
+            },
+            {
+              id: 11, module: "2-bo'lim: To'plamlar va Shartlar", title: "11. Ro'yxatlar (Python Lists)",
+              summary: "[], append(), remove(), sort() va slicing",
+              explanation: "List — tartiblangan va o'zgartiriladigan to'plam. append() oxiriga qo'shadi, remove() o'chiradi, sort() tartiblaydi.",
+              code: `mevalar = ["olma", "banan"]\nmevalar.append("uzum")\nprint(mevalar)\nprint("Uzunlik:", len(mevalar))`,
+              output: `['olma', 'banan', 'uzum']\nUzunlik: 3`,
+              tip: "Oxirgi elementni olish uchun mevalar[-1] manfiy indeksidan foydalaning."
+            },
+            {
+              id: 12, module: "2-bo'lim: To'plamlar va Shartlar", title: "12. Kortejlar (Python Tuples)",
+              summary: "() — o'zgarmas to'plamlar",
+              explanation: "Tuple oddiy qavslar () bilan yoziladi. Uning elementlarini yaratilgandan keyin o'zgartirib yoki qo'shib bo'lmaydi (xavfsiz va tez).",
+              code: `ranglar = ("qizil", "yashil", "ko'k")\nprint(ranglar[1])\nprint(len(ranglar))`,
+              output: `yashil\n3`,
+              tip: "1 ta elementli tuple yaratish uchun oxiriga vergul qo'ying: (\"olma\",)."
+            },
+            {
+              id: 13, module: "2-bo'lim: To'plamlar va Shartlar", title: "13. To'plamlar (Python Sets)",
+              summary: "{} — takrorlanmas elementlar to'plami",
+              explanation: "Set ichida bir xil qiymat ikki marta saqlanmaydi. Ro'yxatdan dublikatlarni tozalashda juda foydali.",
+              code: `sonlar = {1, 2, 2, 3, 3, 3}\nsonlar.add(4)\nprint(sonlar)`,
+              output: `{1, 2, 3, 4}`,
+              tip: "Set tartibsiz bo'ladi, shuning uchun unga indeks [0] bilan murojaat qilib bo'lmaydi."
+            },
+            {
+              id: 14, module: "2-bo'lim: To'plamlar va Shartlar", title: "14. Lug'atlar (Dictionaries)",
+              summary: "kalit: qiymat juftliklari bilan ishlash",
+              explanation: "Dictionary ma'lumotlarni \"kalit\": qiymat ko'rinishida saqlaydi. Ma'lumot olish uchun d[\"kalit\"] yoki xavfsiz d.get(\"kalit\") ishlatiladi.",
+              code: `talaba = {"ism": "Dilshod", "kurs": 2}\ntalaba["fan"] = "Python"\nprint(talaba.get("ism"), "-", talaba["fan"])`,
+              output: `Dilshod - Python`,
+              tip: "JSON ma'lumotlari ham Python da aynan dict ko'rinishida ishlanadi."
+            },
+            {
+              id: 15, module: "2-bo'lim: To'plamlar va Shartlar", title: "15. Shartlar (If...Elif...Else)",
+              summary: "Shartli tarmoqlanish va qisqa if",
+              explanation: "C dagi else if o'rniga Python da elif yoziladi. Shart oxirida albatta ikki nuqta (:) qo'yiladi.",
+              code: `ball = 88\nif ball >= 90:\n    print("A'lo")\nelif ball >= 75:\n    print("Yaxshi")\nelse:\n    print("Harakat qiling")`,
+              output: `Yaxshi`,
+              tip: "Qisqa yozuv: natija = \"Ha\" if x > 0 else \"Yo'q\"."
+            },
+            {
+              id: 16, module: "2-bo'lim: To'plamlar va Shartlar", title: "16. While sikli (While Loops)",
+              summary: "while, break va continue",
+              explanation: "Shart True bo'lib turguncha blokni takrorlaydi. break to'xtatadi, continue keyingi qadamga o'tkazadi.",
+              code: `i = 1\nwhile i <= 4:\n    if i == 3:\n        break\n    print(i)\n    i += 1`,
+              output: `1\n2`,
+              tip: "Python da i++ yo'q, o'rniga i += 1 yoziladi."
+            },
+            {
+              id: 17, module: "2-bo'lim: To'plamlar va Shartlar", title: "17. For sikli (For Loops)",
+              summary: "for x in ... va range() funksiyasi",
+              explanation: "Ro'yxat, matn yoki ma'lum sonlar oralig'ini aylanib chiqish uchun for ishlatiladi. range(5) 0 dan 4 gacha sonlar beradi.",
+              code: `for i in range(1, 5):\n    print(i, end=" ")`,
+              output: `1 2 3 4 `,
+              tip: "range(1, 5) da 1 kiradi, lekin oxirgi 5 kirmaydi."
+            },
+            {
+              id: 18, module: "3-bo'lim: Funksiyalar, OOP va Fayllar", title: "18. Funksiyalar (Functions)",
+              summary: "def, parametrlar, *args va return",
+              explanation: "Funksiya def kalit so'zi bilan yaratiladi. Standart qiymat (ism='Mehmon') berish ham mumkin.",
+              code: `def salom(ism="Do'stim"):\n    return f"Assalomu alaykum, {ism}!"\n\nprint(salom("Umar"))`,
+              output: `Assalomu alaykum, Umar!`,
+              tip: "Noma'lum sondagi argumentlar uchun *args va **kwargs ishlatiladi."
+            },
+            {
+              id: 19, module: "3-bo'lim: Funksiyalar, OOP va Fayllar", title: "19. Lambda funksiyalar",
+              summary: "Bir qatorli anonim funksiyalar",
+              explanation: "lambda — kichik va tez yoziladigan nomsiz funksiya: lambda argumentlar: ifoda.",
+              code: `kopaytir = lambda a, b: a * b\nprint(kopaytir(4, 5))`,
+              output: `20`,
+              tip: "Lambda ko'pincha sorted() yoki filter() ichida qisqa shart berish uchun ishlatiladi."
+            },
+            {
+              id: 20, module: "3-bo'lim: Funksiyalar, OOP va Fayllar", title: "20. Klasslar va Obyektlar (OOP)",
+              summary: "class, __init__() va self",
+              explanation: "Klass — obyekt yaratish uchun shablon. __init__() konstruktori obyekt yaratilganda avtomatik ishlaydi, self esa joriy obyektni bildiradi.",
+              code: `class Mashina:\n    def __init__(self, nom, yil):\n        self.nom = nom\n        self.yil = yil\n\nm1 = Mashina("Cobalt", 2024)\nprint(m1.nom, m1.yil)`,
+              output: `Cobalt 2024`,
+              tip: "Klass nomlari odatda KattaHarf (PascalCase) bilan boshlanadi."
+            },
+            {
+              id: 21, module: "3-bo'lim: Funksiyalar, OOP va Fayllar", title: "21. Merosxo'rlik (Inheritance)",
+              summary: "Ota klass xususiyatlarini bola klassga o'tkazish",
+              explanation: "Bitta klass boshqa klassdan metod va xususiyatlarni meros qilib olishi mumkin: class Bola(Ota):. super() orqali ota klassga murojaat qilinadi.",
+              code: `class Shaxs:\n    def __init__(self, ism):\n        self.ism = ism\n\nclass Talaba(Shaxs):\n    pass\n\nt = Talaba("Bobur")\nprint(t.ism)`,
+              output: `Bobur`,
+              tip: "Merosxo'rlik bir xil kodni qayta-qayta yozmaslikka yordam beradi."
+            },
+            {
+              id: 22, module: "3-bo'lim: Funksiyalar, OOP va Fayllar", title: "22. Modullar va PIP",
+              summary: "import, math, datetime, json va pip install",
+              explanation: "Tayyor kutubxonalarni import bilan ulaymiz (masalan math, json). Tashqi paketlarni (masalan aiogram) terminalda pip install orqali o'rnatamiz.",
+              code: `import math, datetime\nprint("Ildiz:", math.sqrt(81))\nprint("Yil:", datetime.date.today().year)`,
+              output: `Ildiz: 9.0\nYil: 2026`,
+              tip: "from math import sqrt ko'rinishida faqat kerakli funksiyani ham olish mumkin."
+            },
+            {
+              id: 23, module: "3-bo'lim: Funksiyalar, OOP va Fayllar", title: "23. Xatolarni ushlash (Try...Except)",
+              summary: "try, except, else va finally",
+              explanation: "Dastur kutilmagan xato tufayli to'xtab qolmasligi uchun try blokida kodni sinab ko'ramiz, xato chiqsa except ishlaydi.",
+              code: `try:\n    print(10 / 0)\nexcept ZeroDivisionError:\n    print("Nolga bo'lish mumkin emas!")`,
+              output: `Nolga bo'lish mumkin emas!`,
+              tip: "Telegram botlarda tarmoq xatolarini ushlash uchun try...except juda muhim."
+            },
+            {
+              id: 24, module: "3-bo'lim: Funksiyalar, OOP va Fayllar", title: "24. Foydalanuvchi kiritishi (Input)",
+              summary: "input() orqali ma'lumot olish",
+              explanation: "Klaviaturadan matn o'qish uchun input() ishlatiladi. U har doim str (matn) qaytaradi.",
+              code: `ism = input("Ismingiz: ")\nprint(f"Xush kelibsiz, {ism}!")`,
+              output: `Ismingiz: Sardor\nXush kelibsiz, Sardor!`,
+              tip: "Son kiritish uchun int(input(\"Son: \")) deb yozing."
+            },
+            {
+              id: 25, module: "3-bo'lim: Funksiyalar, OOP va Fayllar", title: "25. Fayllar bilan ishlash (File Handling)",
+              summary: "with open(), 'r', 'w' va 'a' rejimlari",
+              explanation: "Faylni ochish uchun open(\"fayl.txt\", \"r\") ishlatiladi. with open(...) ishlatilsa, fayl ish tugagach avtomatik yopiladi.",
+              code: `with open("qayd.txt", "w", encoding="utf-8") as f:\n    f.write("Python juda zo'r!")\n\nwith open("qayd.txt", "r", encoding="utf-8") as f:\n    print(f.read())`,
+              output: `Python juda zo'r!`,
+              tip: "O'zbekcha harflar buzilmasligi uchun har doim encoding=\"utf-8\" bering."
+            },
+            {
+              id: 26, module: "4-bo'lim: Startap Loyiha (Telegram Bot 0 dan)", title: "26. Startap 1-qadam: BotFather, .env va Loyiha",
+              summary: "Telegram bot yaratishga tayyorgarlik va token xavfsizligi",
+              explanation: "Endi Python da 0 dan to'liq ishlaydigan Telegram Bot startapini quramiz (aiogram 3 kutubxonasi yordamida).\n\n1) Telegramda @BotFather ga /newbot yozib token oling.\n2) Terminalda pip install aiogram python-dotenv buyrug'ini bering.\n3) Tokenni hech qachon kodga ochiq yozmang — .env faylida saqlang.",
+              code: `# .env fayli ichida saqlanadi (kodga ochiq yozilmaydi):
+# BOT_TOKEN=123456:ABC-DEF...
+
+import os                        # Tizim o'zgaruvchilarini o'qish uchun
+from dotenv import load_dotenv   # .env faylini yuklovchi kutubxona
+
+load_dotenv()                    # .env faylidagi ma'lumotlarni xotiraga yuklaydi
+TOKEN = os.getenv("BOT_TOKEN")   # BOT_TOKEN qiymatini xavfsiz oladi
+print("Token yuklandi:", bool(TOKEN))  # Token borligini tekshiradi (True/False)`,
+              output: `Token yuklandi: True`,
+              tip: "GitHub ga yuklayotganda .gitignore fayliga .env ni qo'shishni unutmang!"
+            },
+            {
+              id: 27, module: "4-bo'lim: Startap Loyiha (Telegram Bot 0 dan)", title: "27. Startap 2-qadam: Asosiy Bot va Buyruqlar",
+              summary: "Bot, Dispatcher va /start buyrug'ini yozish",
+              explanation: "aiogram 3 da barcha xabarlar Dispatcher va Router orqali boshqariladi. @dp.message(CommandStart()) dekoratori /start bosilganda ishlaydi.",
+              code: `import asyncio, os
+from aiogram import Bot, Dispatcher          # Bot va xabar tarqatuvchi (Dispatcher)
+from aiogram.filters import CommandStart     # /start buyrug'ini ushlovchi filtr
+from aiogram.types import Message
+
+dp = Dispatcher()                            # Barcha xabarlarni boshqaruvchi obyekt
+
+@dp.message(CommandStart())                  # Foydalanuvchi /start bosganda ishlaydi
+async def start_handler(message: Message):
+    # Foydalanuvchining ismini olib salomlashadi
+    await message.answer(f"Assalomu alaykum, {message.from_user.first_name}!")
+
+async def main():
+    bot = Bot(token=os.getenv("BOT_TOKEN"))  # Botni token bilan ishga tayyorlaydi
+    await dp.start_polling(bot)              # Telegramdan xabarlarni kutishni boshlaydi
+
+if __name__ == "__main__":
+    asyncio.run(main())                      # Asinxron dasturni ishga tushiradi`,
+              output: `Bot ishga tushdi -> /start ga javob beradi`,
+              tip: "aiogram 3 asinxron (async/await) ishlaydi, shuning uchun bir vaqtda minglab foydalanuvchiga javob bera oladi."
+            },
+            {
+              id: 28, module: "4-bo'lim: Startap Loyiha (Telegram Bot 0 dan)", title: "28. Startap 3-qadam: Inline Tugmalar va Callback",
+              summary: "Xabar ostiga bosiladigan tugmalar qo'shish",
+              explanation: "Foydalanuvchi bilan qulay ishlash uchun InlineKeyboardMarkup dan foydalanamiz. Tugma bosilganda @dp.callback_query() ishga tushadi.",
+              code: `from aiogram import F
+from aiogram.types import InlineKeyboardMarkup, InlineKeyboardButton, CallbackQuery
+
+# Xabar ostida chiqadigan 2 qatorli tugmalar menyusi
+menu = InlineKeyboardMarkup(inline_keyboard=[
+    [InlineKeyboardButton(text="📦 Xizmatlar", callback_data="services")],
+    [InlineKeyboardButton(text="📞 Aloqa", callback_data="contact")]
+])
+
+# "services" callback_data li tugma bosilganda ishga tushadi
+@dp.callback_query(F.data == "services")
+async def show_services(call: CallbackQuery):
+    await call.message.answer("Bizning xizmatlar ro'yxati:")  # Javob yuboradi
+    await call.answer()  # Tugmadagi yuklanish belgisini to'xtatadi`,
+              output: `Xabar ostida 2 ta tugma chiqadi va bosilganda javob qaytaradi`,
+              tip: "Har bir callback handler oxirida await call.answer() chaqiring — aks holda tugmada soat belgisi aylanib qoladi."
+            },
+            {
+              id: 29, module: "4-bo'lim: Startap Loyiha (Telegram Bot 0 dan)", title: "29. Startap 4-qadam: FSM (Ariza Qabul Qilish)",
+              summary: "Foydalanuvchidan ketma-ket ism va telefon so'rash",
+              explanation: "Startap botlarda buyurtma yoki ariza olish uchun FSM (Finite State Machine) ishlatiladi. StatesGroup orqali bosqichlarni belgilaymiz.",
+              code: `from aiogram.fsm.state import State, StatesGroup  # Bosqichlar guruhi uchun
+from aiogram.fsm.context import FSMContext         # Foydalanuvchi holatini saqlash uchun
+
+# Arizani ketma-ket to'ldirish bosqichlari
+class Ariza(StatesGroup):
+    ism = State()      # 1-bosqich: ism kutilmoqda
+    telefon = State()  # 2-bosqich: telefon kutilmoqda
+
+# Foydalanuvchi "ism" bosqichida xabar yozsa ishlaydi
+@dp.message(Ariza.ism)
+async def get_ism(message: Message, state: FSMContext):
+    await state.update_data(ism=message.text)      # Ismni vaqtincha xotiraga saqlaydi
+    await state.set_state(Ariza.telefon)           # Keyingi bosqichga o'tkazadi
+    await message.answer("Endi telefon raqamingizni yuboring:")`,
+              output: `1. Ism so'raydi -> 2. Telefon so'raydi -> 3. Saqlaydi`,
+              tip: "Oxirgi bosqichda data = await state.get_data() qilib barcha ma'lumotni oling va await state.clear() qiling."
+            },
+            {
+              id: 30, module: "4-bo'lim: Startap Loyiha (Telegram Bot 0 dan)", title: "30. Startap 5-qadam: Whitelist Himoya va Deploy",
+              summary: "Ruxsat nazorati va botni 24/7 serverga joylash",
+              explanation: "Yakuniy bosqichda botni faqat ruxsat berilgan ID/username lar uchun himoyalaymiz (BaseMiddleware) va GitHub + Render/VPS serverga joylab 24/7 ishlaydigan holatga keltiramiz.",
+              code: `from aiogram import BaseMiddleware
+
+ALLOWED_IDS = {123456789}  # Faqat ruxsat berilgan Telegram ID lar ro'yxati
+
+# Har bir xabarni botga kirishidan oldin tekshiruvchi himoya qatlami
+class AuthMiddleware(BaseMiddleware):
+    async def __call__(self, handler, event, data):
+        user = data.get("event_from_user")         # Xabar yuborgan odamni oladi
+        if user and user.id in ALLOWED_IDS:        # Agar ID ro'yxatda bo'lsa:
+            return await handler(event, data)      # Botdan foydalanishga ruxsat beradi
+        await event.answer("⛔ Ruxsat yo'q!")      # Aks holda to'xtatadi`,
+              output: `Begona foydalanuvchilar bloklanadi, bot 24/7 serverda ishlaydi`,
+              tip: "Tabriklaymiz! Siz Python da 0 dan tayyor Telegram Bot startapini yaratishni to'liq o'rgandingiz."
+            },
+            {
+              id: 31, module: "4-bo'lim: Startap Loyiha (Telegram Bot 0 dan)", title: "31. Startap 6-qadam: HTML Saytdan Botga Xabar Qabul Qilish",
+              summary: "Kiyim do'koni buyurtmalarini Python botga ulash (aiohttp + aiogram)",
+              explanation: "HTML saytda mijoz xarid qilganda, buyurtma xabari to'g'ridan-to'g'ri sizning Telegram botingizga kelishi uchun Python da kichik HTTP server (aiohttp) ochamiz.\n\nBu usul xavfsiz: bot tokeni faqat Python serverda turadi, HTML sayt esa fetch() orqali buyurtmani Python serverga yuboradi.",
+              code: `from aiohttp import web      # Saytdan keladigan HTTP so'rovlarni qabul qilish uchun
+from aiogram import Bot      # Telegramga xabar yuborish uchun
+
+BOT_TOKEN = "SIZNING_TOKEN"  # BotFather bergan token
+ADMIN_ID = 123456789         # Buyurtmalar boradigan admin Telegram ID si
+bot = Bot(token=BOT_TOKEN)
+
+# HTML saytdan POST /order manziliga so'rov kelganda ishlaydi
+async def handle_order(request):
+    data = await request.json()  # Sayt yuborgan JSON ma'lumotni o'qiydi
+    text = (
+        f"🛍 <b>Yangi buyurtma!</b>\n"
+        f"👤 Mijoz: {data['ism']}\n"
+        f"📞 Tel: {data['telefon']}\n"
+        f"👕 Mahsulot: {data['mahsulot']}\n"
+        f"💵 Summa: {data['narx']} so'm"
+    )
+    # Tayyor xabarni adminga Telegram bot orqali yuboradi
+    await bot.send_message(ADMIN_ID, text, parse_mode="HTML")
+    return web.json_response({"ok": True})  # Saytga "qabul qilindi" javobini qaytaradi
+
+app = web.Application()
+app.router.add_post("/order", handle_order)  # /order manzilini funksiyaga bog'laydi
+web.run_app(app, port=8080)                  # Serverni 8080-portda ishga tushiradi`,
+              output: `HTML saytdan POST /order kelganda Telegram botga darhol xabar boradi`,
+              tip: "CORS xatosi chiqmasligi uchun javob sarlavhasiga Access-Control-Allow-Origin: * qo'shishni unutmang."
+            }
+          ]
+        },
+
+        html: {
+          name: "HTML & Kiyim Do'koni",
+          codeLabel: "HTML kod namunasi",
+          lessons: [
+            {
+              id: 1, module: "1-bo'lim: HTML Asoslari", title: "1. HTML Kirish (HTML Intro)",
+              summary: "HTML nima va veb-sahifa qanday tuziladi?",
+              explanation: "HTML (HyperText Markup Language) — barcha veb-saytlarning skeleti va asosiy tuzilmasi. Brauzer HTML teglarini o'qib, ekranda matn, rasm va tugmalarni ko'rsatadi.",
+              code: `<!DOCTYPE html>
+<html>
+<head><title>Mening saytim</title></head>
+<body>
+  <h1>Salom, Dunyo!</h1>
+  <p>Bu mening birinchi HTML sahifam.</p>
+</body>
+</html>`,
+              output: `Salom, Dunyo!
+Bu mening birinchi HTML sahifam.`,
+              tip: "Har bir HTML fayli .html kengaytmasi bilan saqlanadi (masalan: index.html)."
+            },
+            {
+              id: 2, module: "1-bo'lim: HTML Asoslari", title: "2. HTML Muharrirlar (Editors)",
+              summary: "VS Code da HTML yaratish va Live Server",
+              explanation: "HTML yozish uchun eng qulay muharrir — VS Code. Unda ! belgisi bosilib Tab tugmasi bosilsa, tayyor HTML shabloni avtomatik chiqadi.",
+              code: `<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>VS Code HTML</title>
+</head>
+<body>
+  <h2>Tezkor shablon</h2>
+</body>
+</html>`,
+              output: `Tezkor shablon`,
+              tip: "VS Code da Live Server kengaytmasini o'rnatsangiz, sayt o'zgarishlari brauzerda darhol yangilanadi."
+            },
+            {
+              id: 3, module: "1-bo'lim: HTML Asoslari", title: "3. Elementlar (HTML Elements)",
+              summary: "Ochiluvchi va yopiluvchi teglar tuzilishi",
+              explanation: "HTML elementi <teg>Kontent</teg> ko'rinishida bo'ladi. Ba'zi teglar (<br>, <img>, <input>) yopiluvchi tegga ega emas.",
+              code: `<p>Bu paragraf elementi.</p>
+<br>
+<p>Yangi qatordagi matn.</p>`,
+              output: `Bu paragraf elementi.
+
+Yangi qatordagi matn.`,
+              tip: "Teglarni yopishni unutmaslik sahifa dizayni buzilmasligi uchun juda muhim."
+            },
+            {
+              id: 4, module: "1-bo'lim: HTML Asoslari", title: "4. Atributlar (HTML Attributes)",
+              summary: "href, src, alt va title qo'shimcha xususiyatlari",
+              explanation: "Atributlar tegning ochiluvchi qismida yozilib, unga qo'shimcha ma'lumot beradi (masalan, havola manzili yoki rasm yo'li).",
+              code: `<a href="https://w3schools.com" title="W3Schools sayti">Darslikka o'tish</a>`,
+              output: `Darslikka o'tish (bosiladigan havola)`,
+              tip: "Atribut qiymatlarini har doim qo'shtirnoq (\"...\") ichida yozing."
+            },
+            {
+              id: 5, module: "1-bo'lim: HTML Asoslari", title: "5. Sarlavhalar (Headings)",
+              summary: "<h1> dan <h6> gacha sarlavha darajalari",
+              explanation: "<h1> eng katta va asosiy sarlavha, <h6> esa eng kichik sarlavha. Qidiruv tizimlari (Google) sahifa mavzusini <h1> dan aniqlaydi.",
+              code: `<h1>Asosiy sarlavha</h1>
+<h2>Bo'lim sarlavhasi</h2>
+<h3>Kichik sarlavha</h3>`,
+              output: `Asosiy sarlavha (katta) -> Kichik sarlavha`,
+              tip: "Har bir sahifada faqat bitta <h1> ishlatish tavsiya etiladi."
+            },
+            {
+              id: 6, module: "1-bo'lim: HTML Asoslari", title: "6. Paragraflar va Chiziqlar",
+              summary: "<p>, <br> va <hr> teglari",
+              explanation: "<p> matn bloki yaratadi, <br> qatorni sindiradi, <hr> esa gorizontal ajratuvchi chiziq chizadi.",
+              code: `<p>Birinchi xatboshi.</p>
+<hr>
+<p>Ikkinchi xatboshi.<br>Yangi qator.</p>`,
+              output: `Birinchi xatboshi.
+------------------
+Ikkinchi xatboshi.
+Yangi qator.`,
+              tip: "Bo'sh joy tashlash uchun <br> ni ko'p ishlatmang — buning uchun CSS margin/padding bor."
+            },
+            {
+              id: 7, module: "1-bo'lim: HTML Asoslari", title: "7. Uslublar (HTML Styles)",
+              summary: "style atributi orqali rang va shrift berish",
+              explanation: "Teg ichida style=\"xususiyat: qiymat;\" yozib rang, fon va shrift o'lchamini o'zgartirish mumkin.",
+              code: `<p style="color: green; font-size: 18px;">Yashil rangli matn</p>`,
+              output: `Yashil rangli matn`,
+              tip: "Katta loyihalarda style ni alohida CSS faylida yoki <style> tegida yozish qulayroq."
+            },
+            {
+              id: 8, module: "1-bo'lim: HTML Asoslari", title: "8. Matn Formatlash",
+              summary: "<b>, <strong>, <i>, <mark> va <del>",
+              explanation: "<strong> muhim qalin matn, <i> qiya matn, <mark> sariq marker bilan belgilash, <del> esa ustidan chizilgan eski narx uchun ishlatiladi.",
+              code: `<p>Narx: <del>200 000</del> <strong>150 000 so'm</strong></p>`,
+              output: `Narx: 200 000 (chizilgan) 150 000 so'm (qalin)`,
+              tip: "Do'kon saytlarida chegirma narxini ko'rsatishda <del> va <strong> juda qo'l keladi."
+            },
+            {
+              id: 9, module: "1-bo'lim: HTML Asoslari", title: "9. Havolalar (HTML Links)",
+              summary: "<a> tegi va target='_blank'",
+              explanation: "Boshqa sahifaga yoki Telegramga o'tish uchun <a> tegi ishlatiladi. target=\"_blank\" havolani yangi oynada ochadi.",
+              code: `<a href="https://t.me/telegram" target="_blank">Telegram kanalimiz</a>`,
+              output: `Telegram kanalimiz (yangi oynada ochiladi)`,
+              tip: "Telefon raqamga qo'ng'iroq qilish uchun href=\"tel:+998901234567\" yozish mumkin."
+            },
+            {
+              id: 10, module: "1-bo'lim: HTML Asoslari", title: "10. Rasmlar (HTML Images)",
+              summary: "<img>, src, alt va o'lcham berish",
+              explanation: "Rasm qo'yish uchun <img> tegi ishlatiladi. src — rasm manzili, alt — rasm yuklanmasa chiqadigan izoh.",
+              code: `<img src="futbolka.jpg" alt="Qora futbolka" width="250">`,
+              output: `250px kenglikdagi rasm ko'rinadi`,
+              tip: "Har doim alt atributini yozing — bu SEO va ko'zi ojizlar uchun muhim."
+            },
+            {
+              id: 11, module: "2-bo'lim: Tuzilma va Formalar", title: "11. Jadvallar (HTML Tables)",
+              summary: "<table>, <tr>, <th> va <td>",
+              explanation: "Ma'lumotlarni qator (<tr>) va ustunlarga (<th> sarlavha, <td> katak) joylashtirish uchun ishlatiladi.",
+              code: `<table border="1">
+  <tr><th>Mahsulot</th><th>Narx</th></tr>
+  <tr><td>Kurtka</td><td>350 000</td></tr>
+</table>`,
+              output: `Mahsulot | Narx
+Kurtka   | 350 000`,
+              tip: "Kiyim o'lchamlari jadvalini (S, M, L, XL) ko'rsatishda <table> eng qulay vositadir."
+            },
+            {
+              id: 12, module: "2-bo'lim: Tuzilma va Formalar", title: "12. Ro'yxatlar (HTML Lists)",
+              summary: "<ul> (nuqtali) va <ol> (raqamli) ro'yxatlar",
+              explanation: "Menyular va xususiyatlar ro'yxatini tuzishda <ul> yoki <ol> ichida <li> elementlari yoziladi.",
+              code: `<ul>
+  <li>100% paxta</li>
+  <li>Bepul yetkazib berish</li>
+</ul>`,
+              output: `• 100% paxta
+• Bepul yetkazib berish`,
+              tip: "Sayt navigatsiya menyulari ham odatda <ul> va <li> dan yasaladi."
+            },
+            {
+              id: 13, module: "2-bo'lim: Tuzilma va Formalar", title: "13. Block va Inline (div / span)",
+              summary: "<div> konteyneri va <span> matn bo'lagi",
+              explanation: "<div> to'liq qatorni egallovchi blok (kartalar va bo'limlar uchun), <span> esa qator ichidagi kichik qismni ajratish uchun ishlatiladi.",
+              code: `<div class="karta">
+  <h3>Krossovka</h3>
+  <span>Yangi kolleksiya</span>
+</div>`,
+              output: `Karta bloki ichida sarlavha va belgi`,
+              tip: "<div> sahifani mantiqiy bo'laklarga ajratishning asosiy elementidir."
+            },
+            {
+              id: 14, module: "2-bo'lim: Tuzilma va Formalar", title: "14. Class va ID atributlari",
+              summary: "Bir nechta elementga class, bitta noyob elementga id",
+              explanation: "class bir xil dizayndagi ko'p elementlarga (masalan, .btn) beriladi. id esa sahifada faqat bitta noyob elementni JavaScript da topish uchun ishlatiladi.",
+              code: `<button id="buyBtn" class="btn-primary">Sotib olish</button>`,
+              output: `Sotib olish tugmasi`,
+              tip: "JavaScript da document.getElementById('buyBtn') orqali tugmani ushlaymiz."
+            },
+            {
+              id: 15, module: "2-bo'lim: Tuzilma va Formalar", title: "15. Formalar (HTML Forms)",
+              summary: "<form>, <input>, <label> va <button>",
+              explanation: "Foydalanuvchidan ism, telefon raqam va manzil olish uchun <form> ishlatiladi. required atributi maydonni to'ldirishni majburiy qiladi.",
+              code: `<form id="orderForm">
+  <label>Ismingiz:</label>
+  <input type="text" id="name" required>
+  <button type="submit">Yuborish</button>
+</form>`,
+              output: `Ism kiritish maydoni va Yuborish tugmasi`,
+              tip: "Telefon raqam uchun type=\"tel\" ishlating — telefonda raqamli klaviatura ochiladi."
+            },
+            {
+              id: 16, module: "2-bo'lim: Tuzilma va Formalar", title: "16. Semantik Teglar",
+              summary: "<header>, <nav>, <main>, <section>, <footer>",
+              explanation: "Semantik teglar brauzer va dasturchiga sahifaning qaysi qismi bosh qism (<header>), menyu (<nav>) va pastki qism (<footer>) ekanini aniq bildiradi.",
+              code: `<header><h1>ModaShop</h1></header>
+<main><section>Katalog</section></main>
+<footer>© 2026 ModaShop</footer>`,
+              output: `Tartibli sahifa tuzilmasi`,
+              tip: "Semantik HTML Google qidiruvida saytingizni yuqoriga olib chiqishga yordam beradi."
+            },
+            {
+              id: 17, module: "2-bo'lim: Tuzilma va Formalar", title: "17. Video va Audio",
+              summary: "<video> va <audio> teglari",
+              explanation: "Saytga kiyimlarning video sharhini qo'yish uchun <video controls> ishlatiladi.",
+              code: `<video width="300" controls>
+  <source src="obzor.mp4" type="video/mp4">
+</video>`,
+              output: `Boshqaruv tugmali video pleyer`,
+              tip: "controls atributi bo'lmasa, play/pause tugmalari ko'rinmaydi."
+            },
+            {
+              id: 18, module: "2-bo'lim: Tuzilma va Formalar", title: "18. Responsive Dizayn (Mobil Moslashuv)",
+              summary: "viewport meta tegi va moslashuvchan kenglik",
+              explanation: "Sayt telefon va kompyuterda chiroyli ko'rinishi uchun <head> ichida viewport meta tegi bo'lishi shart.",
+              code: `<meta name="viewport" content="width=device-width, initial-scale=1.0">`,
+              output: `Sahifa telefon ekraniga avtomatik moslashadi`,
+              tip: "Rasmlarga max-width: 100%; bersangiz, ekrandan chiqib ketmaydi."
+            },
+            {
+              id: 19, module: "2-bo'lim: Tuzilma va Formalar", title: "19. Ikonkalar va Shriftlar",
+              summary: "Google Fonts va SVG/Lucide ikonkalar",
+              explanation: "Sayt zamonaviy ko'rinishi uchun Inter shrifti va savat/telefon ikonkalarini ulaymiz.",
+              code: `<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">`,
+              output: `Zamonaviy Inter shrifti ulanadi`,
+              tip: "2 tadan ortiq har xil shrift ishlatmang — dizayn toza turishi kerak."
+            },
+            {
+              id: 20, module: "2-bo'lim: Tuzilma va Formalar", title: "20. HTML Yakuniy Qoidalar",
+              summary: "Toza kod yozish va startapga tayyorgarlik",
+              explanation: "Endi biz barcha HTML teglarini bilamiz! Keyingi 5 ta darsda 0 dan oxirigacha ishlaydigan Kiyim Do'koni saytini quramiz va xarid xabarini Telegram botga ulaymiz.",
+              code: `<!-- Startap rejasi: 1. Katalog -> 2. Savat -> 3. Forma -> 4. Botga xabar -->`,
+              output: `Startapga tayyormiz!`,
+              tip: "Keyingi darslarda har bir kodni bitta index.html fayliga yig'ib boramiz."
+            },
+            {
+              id: 21, module: "3-bo'lim: Startap (Kiyim Do'koni 0 dan)", title: "21. Startap 1-qadam: Do'kon Tuzilmasi",
+              summary: "ModaShop — Header, Hero va Katalog skeleti",
+              explanation: "Kiyim do'koni saytimizni quramiz. Boshida do'kon nomi, savatchadagi mahsulotlar soni va asosiy banner bo'ladi.",
+              code: `<!-- Saytning yuqori qismi (sarlavha va savat hisoblagichi) -->
+<header>
+  <h1>ModaShop</h1>                          <!-- Do'kon nomi -->
+  <span>Savat: <b id="cartCount">0</b></span> <!-- JS orqali yangilanadigan son -->
+</header>
+
+<!-- Asosiy reklama (Hero) bo'limi -->
+<section class="hero">
+  <h2>Yangi Mavsum Kiyimlari</h2>
+</section>`,
+              output: `ModaShop sarlavhasi va Savat: 0 hisoblagichi`,
+              tip: "id=\"cartCount\" orqali xaridor mahsulot tanlaganda sonni oshirib boramiz."
+            },
+            {
+              id: 22, module: "3-bo'lim: Startap (Kiyim Do'koni 0 dan)", title: "22. Startap 2-qadam: Kiyim Kartalari va Savat",
+              summary: "Mahsulot qo'shish va jami summani hisoblash",
+              explanation: "Har bir kiyim kartasida rasm, nomi, narxi va 'Savatga qo'shish' tugmasi bo'ladi. Tugma bosilganda JS orqali savat yangilanadi.",
+              code: `<!-- Bitta kiyim mahsuloti kartasi -->
+<div class="product">
+  <h3>Oversize Futbolka</h3>
+  <p>120 000 so'm</p>
+  <!-- Bosilganda nom va narxni addToCart funksiyasiga uzatadi -->
+  <button onclick="addToCart('Oversize Futbolka', 120000)">Savatga</button>
+</div>
+<script>
+  let cart = [];  // Tanlangan kiyimlarni saqlovchi bo'sh savat massivi
+  function addToCart(nom, narx) {
+    cart.push({nom, narx});  // Yangi kiyimni savatga qo'shadi
+    // Savatdagi jami sonni ekranda yangilaydi
+    document.getElementById('cartCount').textContent = cart.length;
+  }
+<\/script>`,
+              output: `Tugma bosilganda Savat soni 1, 2, 3 bo'lib oshadi`,
+              tip: "Har bir mahsulotni obyekt {nom, narx} ko'rinishida massivga saqlash qulay."
+            },
+            {
+              id: 23, module: "3-bo'lim: Startap (Kiyim Do'koni 0 dan)", title: "23. Startap 3-qadam: Buyurtma Formasi",
+              summary: "Mijoz ismi, telefoni va o'lchamini olish",
+              explanation: "Xaridor kiyim tanlab bo'lgach, 'Buyurtma berish' formasini to'ldiradi: Ism, Telefon raqam va O'lcham (M/L/XL).",
+              code: `<!-- Xaridorni rasmiylashtirish formasi -->
+<form id="checkoutForm">
+  <!-- Mijoz ismi (required = to'ldirish majburiy) -->
+  <input id="custName" type="text" placeholder="Ismingiz" required>
+  <!-- Telefon raqami (type="tel" telefonda raqamli klaviatura ochadi) -->
+  <input id="custPhone" type="tel" placeholder="+998 90 123 45 67" required>
+  <!-- Kiyim o'lchamini tanlash ro'yxati -->
+  <select id="custSize">
+    <option value="M">M</option>
+    <option value="L">L</option>
+    <option value="XL">XL</option>
+  </select>
+  <button type="submit">Xaridni tasdiqlash</button>
+</form>`,
+              output: `Buyurtma berish formasi chiqadi`,
+              tip: "required qo'ysangiz, mijoz telefon yozmasdan buyurtma bera olmaydi."
+            },
+            {
+              id: 24, module: "3-bo'lim: Startap (Kiyim Do'koni 0 dan)", title: "24. Startap 4-qadam: HTML dan Botga Xabar Yuborish",
+              summary: "fetch() orqali buyurtmani Python botga uzatish",
+              explanation: "Eng muhim qism! Forma yuborilganda JavaScript fetch() funksiyasi ma'lumotlarni JSON qilib Python serverimizga yuboradi. Python esa darhol sizning Telegram botingizga 'Yangi buyurtma!' deb xabar jo'natadi.",
+              code: `<script>
+// Forma "Xaridni tasdiqlash" tugmasi bosilganda ishga tushadi
+document.getElementById('checkoutForm').addEventListener('submit', async (e) => {
+  e.preventDefault();  // Sahifa qayta yuklanib ketishini to'xtatadi
+
+  // Botga yuboriladigan buyurtma ma'lumotlarini yig'amiz
+  const payload = {
+    ism: document.getElementById('custName').value,         // Mijoz ismi
+    telefon: document.getElementById('custPhone').value,    // Telefon raqami
+    mahsulot: cart.map(x => x.nom).join(', '),              // Tanlangan kiyimlar
+    narx: cart.reduce((s, x) => s + x.narx, 0)              // Umumiy summa
+  };
+
+  // Ma'lumotni Python serverga (u esa Telegram botga) POST qilib yuboradi
+  await fetch('https://sizning-server.uz/order', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  });
+  document.querySelector('.order-status').textContent = 'Buyurtma botga yuborildi!';
+});
+<\/script>`,
+              output: `Buyurtma botga yuborildi! (Telegramda xabar keladi)`,
+              tip: "Bot tokenini HTML da ochiq qoldirmaslik uchun so'rovni Python (31-dars) serveri orqali o'tkazish eng xavfsiz yo'ldir."
+            },
+            {
+              id: 25, module: "3-bo'lim: Startap (Kiyim Do'koni 0 dan)", title: "25. Startap 5-qadam: Yakuniy Do'kon va Test",
+              summary: "Sayt + Python Botni birga ishga tushirish",
+              explanation: "Endi ikkala tomon tayyor:\n1) HTML saytingizni GitHub Pages ga yuklaysiz.\n2) Python (31-darsdagi aiohttp + aiogram) kodingizni ishga tushirasiz.\n3) Mijoz saytda kiyim tanlab 'Xaridni tasdiqlash' ni bossa, 1 soniyada Telegram botingizga buyurtma xabari keladi!",
+              code: `<!-- Saytda: Xaridni tasdiqlash -> POST /order -->
+<!-- Python da: @app.post('/order') -> bot.send_message(ADMIN_ID, ...) -->`,
+              output: `🛍 Yangi buyurtma! Mijoz: Ali, Tel: +99890..., Summa: 120 000 so'm`,
+              tip: "Tabriklaymiz! Siz 0 dan to'liq HTML kiyim do'koni va Telegram bot xabarnoma tizimini yaratdingiz."
+            }
+          ]
+        },
+
+        css: {
+          name: "CSS & Do'kon Dizayni",
+          codeLabel: "CSS kod namunasi",
+          lessons: [
+            {
+              id: 1, module: "1-bo'lim: CSS Asoslari", title: "1. CSS Kirish (CSS Intro)",
+              summary: "CSS nima va HTML saytga qanday chiroy beradi?",
+              explanation: "CSS (Cascading Style Sheets) — HTML elementlari ekranda qanday ko'rinishini (rang, shrift, o'lcham, joylashuv) belgilaydigan uslub tili. HTML uyning devorlari bo'lsa, CSS uning bo'yog'i va bezagidir.",
+              code: `body {
+  background-color: #0f172a;
+  color: white;
+}`,
+              output: `Sayt foni to'q ko'k, matnlar oq rangga kiradi`,
+              tip: "Bitta CSS fayli orqali butun saytdagi o'nlab sahifalar dizaynini bir vaqtda boshqarish mumkin."
+            },
+            {
+              id: 2, module: "1-bo'lim: CSS Asoslari", title: "2. CSS Sintaksis (Syntax)",
+              summary: "Selektor, xususiyat va qiymat tuzilishi",
+              explanation: "CSS qoidasi 2 qismdan iborat: selektor (nimani o'zgartiramiz) va jingalak qavs { } ichidagi deklaratsiya (xususiyat: qiymat;).",
+              code: `h1 {
+  color: #10b981;
+  font-size: 28px;
+}`,
+              output: `Barcha h1 sarlavhalar yashil va 28px bo'ladi`,
+              tip: "Har bir CSS qatori oxirida nuqta-vergul (;) qo'yishni unutmang."
+            },
+            {
+              id: 3, module: "1-bo'lim: CSS Asoslari", title: "3. Selektorlar (Selectors)",
+              summary: "Teg, .class, #id va guruhlash",
+              explanation: "Elementlarni tanlash usullari:\n• p — barcha paragraflar\n• .karta — class='karta' bo'lganlar\n• #menu — id='menu' bo'lgan yagona element",
+              code: `.btn {
+  background: #10b981;
+  color: black;
+}
+#header-title {
+  letter-spacing: 1px;
+}`,
+              output: `.btn klassli barcha tugmalar yashil bo'ladi`,
+              tip: "Dizayn uchun ko'proq .class ishlating, #id ni esa kamroq qo'llang."
+            },
+            {
+              id: 4, module: "1-bo'lim: CSS Asoslari", title: "4. CSS Ulash Usullari",
+              summary: "External (<link>), Internal (<style>) va Inline",
+              explanation: "Eng to'g'ri usul — style.css faylini yaratib, HTML ning <head> qismida <link rel='stylesheet' href='style.css'> bilan ulash.",
+              code: `<head>
+  <link rel="stylesheet" href="style.css">
+</head>`,
+              output: `Tashqi style.css fayli saytga ulanadi`,
+              tip: "Kichik testlar uchun <style>...</style> tegidan foydalanish ham mumkin."
+            },
+            {
+              id: 5, module: "1-bo'lim: CSS Asoslari", title: "5. Ranglar va Fon (Colors & Backgrounds)",
+              summary: "HEX, RGB, RGBA va linear-gradient",
+              explanation: "Ranglar nomi (red), HEX (#10b981) yoki shaffoflik bilan rgba(16, 185, 129, 0.2) ko'rinishida beriladi. Chiroyli fonlar uchun linear-gradient ishlatiladi.",
+              code: `.banner {
+  background: linear-gradient(135deg, #064e3b, #0f172a);
+  color: #ffffff;
+}`,
+              output: `Yashildan to'q ko'kka o'tuvchi zamonaviy fon`,
+              tip: "Matn va fon orasidagi kontrast yuqori bo'lsa, sayt o'qilishi osonlashadi."
+            },
+            {
+              id: 6, module: "1-bo'lim: CSS Asoslari", title: "6. Chegaralar va Burchaklar (Borders)",
+              summary: "border va border-radius",
+              explanation: "border element atrofiga ramka chizadi, border-radius esa burchaklarni yumaloqlaydi (50% qilsangiz doira hosil bo'ladi).",
+              code: `.karta {
+  border: 1px solid #334155;
+  border-radius: 16px;
+}`,
+              output: `16px yumaloq burchakli ramka`,
+              tip: "Zamonaviy tugmalar va kartalar uchun 12px–20px radius juda mos keladi."
+            },
+            {
+              id: 7, module: "1-bo'lim: CSS Asoslari", title: "7. Margin va Padding (Box Model)",
+              summary: "Tashqi (margin) va ichki (padding) bo'shliqlar",
+              explanation: "• padding — elementning ichki devori va matn orasidagi masofa.\n• margin — elementning boshqa elementlardan tashqi masofasi.",
+              code: `* { box-sizing: border-box; }
+.karta {
+  padding: 20px;
+  margin-bottom: 16px;
+}`,
+              output: `Karta ichida 20px, pastida 16px bo'sh joy`,
+              tip: "Har doim fayl boshida * { box-sizing: border-box; } yozing — o'lchamlar adashib ketmaydi."
+            },
+            {
+              id: 8, module: "1-bo'lim: CSS Asoslari", title: "8. Matn va Shriftlar (Text & Fonts)",
+              summary: "font-family, font-weight, line-height",
+              explanation: "Shrift turi (font-family), qalinligi (400, 600, 700) va qatorlar orasidagi masofa (line-height: 1.6) sayt sifatini belgilaydi.",
+              code: `body {
+  font-family: 'Inter', sans-serif;
+  line-height: 1.6;
+}`,
+              output: `Silliq va o'qishli shrift`,
+              tip: "Asosiy matn o'lchami 15px–16px bo'lishi eng qulay."
+            },
+            {
+              id: 9, module: "1-bo'lim: CSS Asoslari", title: "9. O'lchamlar (Width & Max-Width)",
+              summary: "px, %, vh va max-width: 1200px",
+              explanation: "Katta ekranlarda sayt juda cho'zilib ketmasligi uchun konteynerga max-width: 1200px; va margin: 0 auto; beramiz.",
+              code: `.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}`,
+              output: `Kontent ekran markazida chiroyli joylashadi`,
+              tip: "width: 100% + max-width: 1200px mobil va katta ekranda birdek ishlaydi."
+            },
+            {
+              id: 10, module: "1-bo'lim: CSS Asoslari", title: "10. Display va Position",
+              summary: "block, inline, relative, absolute va sticky",
+              explanation: "position: sticky; menyuni tepada qotirib turadi. position: absolute; esa ota element (.relative) ichida xohlagan burchakka (masalan, 'Chegirma' yorlig'ini) qo'yishga yordam beradi.",
+              code: `.badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}`,
+              output: `Yorliq kartaning o'ng yuqori burchagida turadi`,
+              tip: "absolute ishlatganda ota elementga position: relative; berishni unutmang."
+            },
+            {
+              id: 11, module: "2-bo'lim: Joylashuv va Animatsiya", title: "11. Flexbox Asoslari",
+              summary: "display: flex, justify-content, align-items",
+              explanation: "Flexbox elementlarni bir qatorga terish va markazlashtirish uchun eng qulay vosita. justify-content gorizontal, align-items vertikal tekislaydi.",
+              code: `.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}`,
+              output: `Logo chapda, savat tugmasi o'ngda bir qatorda turadi`,
+              tip: "Elementlar orasiga masofa berish uchun gap: 16px; ishlating."
+            },
+            {
+              id: 12, module: "2-bo'lim: Joylashuv va Animatsiya", title: "12. CSS Grid (Katakli Joylashuv)",
+              summary: "display: grid va repeat(auto-fit, ...)",
+              explanation: "Do'kon mahsulotlarini chiroyli ustunlarga terish uchun Grid ishlatiladi. auto-fit ekran kengligiga qarab ustunlar sonini o'zi moslaydi.",
+              code: `.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}`,
+              output: `Kiyim kartalari avtomatik 1, 2, 3 yoki 4 ustunga tiziladi`,
+              tip: "Grid + auto-fit yordamida ko'p media query yozmasdan ham moslashuvchan katalog qilish mumkin."
+            },
+            {
+              id: 13, module: "2-bo'lim: Joylashuv va Animatsiya", title: "13. Hover va Psevdo-klasslar",
+              summary: ":hover, :focus va :active",
+              explanation: "Sichqoncha tugma ustiga borganda (:hover) yoki input bosilganda (:focus) rangini o'zgartirish foydalanuvchiga jonli hissiyot beradi.",
+              code: `.btn:hover {
+  background-color: #059669;
+  cursor: pointer;
+}`,
+              output: `Sichqoncha borganda tugma to'qroq yashilga kiradi`,
+              tip: "Barcha bosiladigan tugmalarga cursor: pointer; qo'shing."
+            },
+            {
+              id: 14, module: "2-bo'lim: Joylashuv va Animatsiya", title: "14. Soyalar (Box Shadow)",
+              summary: "box-shadow bilan kartalarga hajm berish",
+              explanation: "box-shadow: X Y yoyilish rang; ko'rinishida yoziladi va kartalarni fondan ajratib turadi.",
+              code: `.karta {
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}`,
+              output: `Karta ostida yumshoq soya paydo bo'ladi`,
+              tip: "Juda quyuq soya o'rniga past shaffoflikli (0.15–0.25) soya chiroyliroq ko'rinadi."
+            },
+            {
+              id: 15, module: "2-bo'lim: Joylashuv va Animatsiya", title: "15. O'tishlar (CSS Transitions)",
+              summary: "transition: all 0.3s ease",
+              explanation: "Rang yoki o'lcham birdan emas, 0.3 soniya ichida silliq o'zgarishi uchun transition qo'yiladi.",
+              code: `.karta {
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}`,
+              output: `Animatsiya sakramasdan silliq ishlaydi`,
+              tip: "transition ni :hover ga emas, asosiy klassning o'ziga yozing."
+            },
+            {
+              id: 16, module: "2-bo'lim: Joylashuv va Animatsiya", title: "16. Transformatsiya (Transform)",
+              summary: "translateY(-4px) va scale(1.03)",
+              explanation: "Karta ustiga borganda uni biroz yuqoriga ko'tarish yoki kattalashtirish uchun transform ishlatiladi.",
+              code: `.karta:hover {
+  transform: translateY(-5px);
+}`,
+              output: `Karta yengilgina yuqoriga ko'tariladi`,
+              tip: "Tugma bosilganda (:active) transform: scale(0.97) bersangiz, haqiqiy bosilish effekti chiqadi."
+            },
+            {
+              id: 17, module: "2-bo'lim: Joylashuv va Animatsiya", title: "17. Animatsiyalar (@keyframes)",
+              summary: "@keyframes bilan doimiy yoki kirish animatsiyasi",
+              explanation: "@keyframes orqali elementning boshlanish (from) va tugash (to) holatlarini chizamiz.",
+              code: `@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}`,
+              output: `Element pastdan yuqoriga silliq paydo bo'ladi`,
+              tip: "Sayt ochilganda bannerga fadeUp animatsiyasi bersangiz juda professional ko'rinadi."
+            },
+            {
+              id: 18, module: "2-bo'lim: Joylashuv va Animatsiya", title: "18. CSS O'zgaruvchilar (Variables)",
+              summary: ":root va var(--rang)",
+              explanation: "Asosiy ranglarni :root ichida saqlab qo'ysangiz, keyin butun sayt rangini bir joydan o'zgartirish oson bo'ladi.",
+              code: `:root {
+  --primary: #10b981;
+  --bg: #0b1118;
+}
+.btn { background: var(--primary); }`,
+              output: `Tugma --primary o'zgaruvchisidagi rangni oladi`,
+              tip: "Tungi va kunduzgi mavzular (Dark/Light mode) aynan CSS o'zgaruvchilar bilan qilinadi."
+            },
+            {
+              id: 19, module: "2-bo'lim: Joylashuv va Animatsiya", title: "19. Media Queries (Mobil Moslashuv)",
+              summary: "@media (max-width: 768px)",
+              explanation: "Ekran kengligi 768px dan kichik bo'lganda (telefonlarda) shriftlarni kichraytirish yoki ustunlarni 1 ta qilish uchun ishlatiladi.",
+              code: `@media (max-width: 768px) {
+  .hero h1 { font-size: 24px; }
+}`,
+              output: `Telefonda sarlavha 24px ga kichrayadi`,
+              tip: "Har doim saytingizni telefonda ham tekshirib ko'ring."
+            },
+            {
+              id: 20, module: "2-bo'lim: Joylashuv va Animatsiya", title: "20. CSS Yakuniy Qoidalar",
+              summary: "Kiyim do'koni dizaynini 0 dan yig'ishga tayyorgarlik",
+              explanation: "Endi barcha CSS qurollarimiz tayyor! Keyingi 5 ta darsda HTML bo'limida qurgan ModaShop kiyim do'konimizni 0 dan zamonaviy va sotuvchan dizaynga olib chiqamiz.",
+              code: `/* ModaShop CSS rejasi: Navbar -> Hero -> Grid Kartalar -> Forma -> Mobil */`,
+              output: `Dizayn startapiga tayyormiz!`,
+              tip: "Keyingi darslardagi barcha kodlarni bitta style.css fayliga ketma-ket yozib borasiz."
+            },
+
+            // 3-BO'LIM: STARTAP LOYIHA (KIYIM DO'KONI DIZAYNI 0 DAN)
+            {
+              id: 21, module: "3-bo'lim: Startap (Kiyim Do'koni Dizayni)", title: "21. Startap 1-qadam: Ranglar va Sticky Navbar",
+              summary: "Do'kon palitrasi va tepada qotib turuvchi menyu",
+              explanation: "Birinchi qadamda ModaShop ning ranglar tizimini (:root) va foydalanuvchi sahifani pastga aylantirganda ham ko'rinib turadigan shaffof Navbar ni bezaymiz.",
+              code: `:root {
+  --brand: #10b981;       /* Do'konning asosiy yashil rangi */
+  --dark: #0f172a;        /* Asosiy to'q fon */
+  --card: #1e293b;        /* Karta foni */
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--dark); color: white; font-family: 'Inter', sans-serif; }
+
+header {
+  position: sticky;       /* Pastga tushganda tepada qotib turadi */
+  top: 0;
+  display: flex;          /* Logo va savatni bir qatorga teradi */
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(10px); /* Orqa fonni xiralashtiradi */
+}`,
+              output: `Zamonaviy shaffof va tepada qotib turuvchi do'kon menyusi`,
+              tip: "backdrop-filter: blur(10px) menyuga iPhone/Apple uslubidagi shishasimon effekt beradi."
+            },
+            {
+              id: 22, module: "3-bo'lim: Startap (Kiyim Do'koni Dizayni)", title: "22. Startap 2-qadam: Kiyim Do'koni Hero Banneri",
+              summary: "Gradient fonli reklama qismi va katta sarlavha",
+              explanation: "Xaridor saytga kirganda birinchi ko'radigan qism (Hero) chiroyli va ishonchli bo'lishi kerak. Gradient fon va yumaloq burchaklar beramiz.",
+              code: `.hero {
+  margin: 20px auto;      /* Tepadan-pastdan 20px, yonlardan markazga */
+  max-width: 1100px;
+  padding: 48px 24px;
+  text-align: center;     /* Matnlarni markazga tekislaydi */
+  border-radius: 24px;
+  /* Yashildan to'q ko'kka o'tuvchi zamonaviy gradient fon */
+  background: linear-gradient(135deg, #064e3b 0%, #1e293b 100%);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+}
+.hero h2 { font-size: 32px; margin-bottom: 10px; }`,
+              output: `Markazlashtirilgan, gradient fonli jozibador banner`,
+              tip: "Hero ichida faqat 1 ta asosiy sarlavha va 1 ta harakat tugmasi bo'lishi sotuvni oshiradi."
+            },
+            {
+              id: 23, module: "3-bo'lim: Startap (Kiyim Do'koni Dizayni)", title: "23. Startap 3-qadam: Kiyim Kartalari Gridi",
+              summary: "Katalog ustunlari, soya va hover ko'tarilish effekti",
+              explanation: "Endi kiyimlarni chiroyli kataklarga (Grid) joylaymiz. Sichqoncha kiyim kartasi ustiga borganda u silliq yuqoriga ko'tarilib, ramkasi yonadi.",
+              code: `.catalog {
+  display: grid;          /* Avtomatik moslashuvchi katak */
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;              /* Kartalar orasidagi bo'shliq */
+  max-width: 1100px;
+  margin: 24px auto;
+}
+.product {
+  background: var(--card);
+  padding: 18px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+.product:hover {
+  transform: translateY(-6px); /* Ustiga borganda 6px ko'tariladi */
+  border-color: var(--brand);  /* Ramkasi yashil yonadi */
+}`,
+              output: `Har qanday ekranga moslashuvchi jonli kiyim kartalari`,
+              tip: "Kartalar ichidagi kiyim rasmlariga object-fit: cover; bersangiz, rasmlar cho'zilib buzilmaydi."
+            },
+            {
+              id: 24, module: "3-bo'lim: Startap (Kiyim Do'koni Dizayni)", title: "24. Startap 4-qadam: Buyurtma Formasi Dizayni",
+              summary: "Chiroyli inputlar, focus ramkasi va tasdiqlash tugmasi",
+              explanation: "Xaridor buyurtma beradigan forma qulay va ko'zga tashlanadigan bo'lishi kerak. Input bosilganda yashil ramka yonadigan qilamiz.",
+              code: `#checkoutForm {
+  max-width: 460px;
+  margin: 32px auto;
+  padding: 24px;
+  background: var(--card);
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column; /* Elementlarni ustma-ust teradi */
+  gap: 12px;
+}
+#checkoutForm input, #checkoutForm select {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #334155;
+  background: #0f172a;
+  color: white;
+  outline: none;
+}
+#checkoutForm input:focus { border-color: var(--brand); } /* Bosilganda yashil ramka */
+#checkoutForm button {
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  background: var(--brand);
+  color: #022c22;
+  font-weight: 700;
+  cursor: pointer;
+}`,
+              output: `Tartibli, zamonaviy va bosishga qulay buyurtma formasi`,
+              tip: "Tugma rangini do'konning eng yorqin rangidan tanlang — xaridor darhol ko'rishi kerak."
+            },
+            {
+              id: 25, module: "3-bo'lim: Startap (Kiyim Do'koni Dizayni)", title: "25. Startap 5-qadam: Mobil Moslashuv va Yakun",
+              summary: "@media orqali telefon ekraniga to'liq moslash",
+              explanation: "Yakuniy bosqichda telefon ekranlari (640px gacha) uchun chetlardagi bo'shliqlar va sarlavha o'lchamini moslaymiz. Shunda saytingiz ham kompyuterda, ham telefonda mukammal ko'rinadi.",
+              code: `/* Ekran kengligi 640px dan kichik bo'lganda (telefonlar) */
+@media (max-width: 640px) {
+  header { padding: 12px 16px; }       /* Menyuni ixchamlaydi */
+  .hero { padding: 32px 16px; margin: 12px; }
+  .hero h2 { font-size: 22px; }        /* Sarlavhani telefonga moslaydi */
+  .catalog { padding: 0 12px; gap: 14px; }
+}`,
+              output: `ModaShop Kiyim Do'koni dizayni barcha qurilmalarda tayyor!`,
+              tip: "Tabriklaymiz! Endi sizda HTML + CSS + Python Bot orqali to'liq ishlaydigan Kiyim Do'koni startapi bor."
+            }
+          ]
+        },
+
+        js: {
+          name: "JavaScript & Do'kon Mantiqi",
+          codeLabel: "JavaScript kod namunasi",
+          lessons: [
+            {
+              id: 1, module: "1-bo'lim: JS Asoslari", title: "1. JS Kirish (JS Intro)",
+              summary: "JavaScript nima va saytga qanday jon kiritadi?",
+              explanation: "JavaScript (JS) — veb-sahifalarni harakatga keltiradigan dasturlash tili. HTML skelet, CSS dizayn bo'lsa, JS — tugmalar bosilganda ishlaydigan aql va mantiqdir.",
+              code: `console.log("Salom, JavaScript!");`,
+              output: `Salom, JavaScript!`,
+              tip: "Brauzerda F12 -> Console orqali JS kodlarni darhol sinab ko'rish mumkin."
+            },
+            {
+              id: 2, module: "1-bo'lim: JS Asoslari", title: "2. JS Ulash (Where To)",
+              summary: "<script> tegi va tashqi app.js fayli",
+              explanation: "JS kodini HTML ichida <script>...<\/script> tegiga yoki alohida app.js fayliga yozib ulaymiz.",
+              code: `<script>\n  console.log("JS sahifaga ulandi!");\n<\/script>`,
+              output: `app.js fayli sahifaga ulanadi`,
+              tip: "<script> tegini </body> dan oldin qo'ysangiz, sahifa tezroq yuklanadi."
+            },
+            {
+              id: 3, module: "1-bo'lim: JS Asoslari", title: "3. O'zgaruvchilar (let, const)",
+              summary: "let (o'zgaruvchan) va const (o'zgarmas)",
+              explanation: "Zamonaviy JS da var o'rniga let va const ishlatiladi. Qiymati keyinchalik o'zgarsa let, o'zgarmasa const yozing.",
+              code: `const dokonNomi = "ModaShop";
+let savatSoni = 0;
+savatSoni = 2;
+console.log(dokonNomi, savatSoni);`,
+              output: `ModaShop 2`,
+              tip: "Har doim birinchi const yozing, faqat qiymat o'zgarishi kerak bo'lsagina let ga o'ting."
+            },
+            {
+              id: 4, module: "1-bo'lim: JS Asoslari", title: "4. Ma'lumot Turlari (Data Types)",
+              summary: "String, Number, Boolean, Array, Object",
+              explanation: "JS da asosiy turlar: matn ('Salom'), son (120000), mantiqiy (true/false), massiv ([]) va obyekt ({}). Turini bilish uchun typeof ishlatiladi.",
+              code: `let narx = 150000;
+let mavjud = true;
+console.log(typeof narx, typeof mavjud);`,
+              output: `number boolean`,
+              tip: "JS da butun va kasr sonlarning ikkalasi ham number turiga kiradi."
+            },
+            {
+              id: 5, module: "1-bo'lim: JS Asoslari", title: "5. Operatorlar (Operators)",
+              summary: "Arifmetik va qat'iy tenglik (===)",
+              explanation: "Taqqoslashda == o'rniga har doim === ishlating, chunki === ham qiymatni, ham turini tekshiradi.",
+              code: `console.log(5 === "5");  // false (turi har xil)
+console.log(5 === 5);    // true`,
+              output: `false
+true`,
+              tip: "=== xatolarning oldini oladigan eng yaxshi odatdir."
+            },
+            {
+              id: 6, module: "1-bo'lim: JS Asoslari", title: "6. Funksiyalar (Functions & Arrow)",
+              summary: "function va zamonaviy (=>) funksiyalar",
+              explanation: "Qayta ishlatiladigan kod bloki funksiya deyiladi. Zamonaviy JS da qisqa Arrow Function (=>) ko'p ishlatiladi.",
+              code: `const chegirma = (narx, foiz) => narx - (narx * foiz / 100);
+console.log(chegirma(200000, 10));`,
+              output: `180000`,
+              tip: "Arrow funksiya bir qatorli bo'lsa return yozish shart emas."
+            },
+            {
+              id: 7, module: "1-bo'lim: JS Asoslari", title: "7. Obyektlar (JS Objects)",
+              summary: "{ kalit: qiymat } tuzilmasi",
+              explanation: "Bitta mahsulot haqidagi barcha ma'lumotni (nomi, narxi, o'lchami) bitta obyektda saqlash qulay.",
+              code: `const kiyim = { nom: "Kurtka", narx: 350000, razmer: "L" };
+console.log(kiyim.nom, kiyim.narx);`,
+              output: `Kurtka 350000`,
+              tip: "Obyekt xususiyatlariga nuqta (kiyim.nom) orqali murojaat qilamiz."
+            },
+            {
+              id: 8, module: "1-bo'lim: JS Asoslari", title: "8. Matnlar va Template Literals",
+              summary: "Backtick (`...${x}...`) yordamida matn yasash",
+              explanation: "Qo'shtirnoq o'rniga ` (backtick) ishlatsangiz, matn ichiga ${o'zgaruvchi} ni to'g'ridan-to'g'ri qo'yishingiz mumkin.",
+              code: `const ism = "Ali";
+const summa = 120000;
+console.log(\`\${ism}, xaridingiz: \${summa} so'm\`);`,
+              output: `Ali, xaridingiz: 120000 so'm`,
+              tip: "HTML kartalarni JS da chizishda backtick juda qulay."
+            },
+            {
+              id: 9, module: "1-bo'lim: JS Asoslari", title: "9. Massivlar va Metodlar (Arrays)",
+              summary: "push, map, filter va reduce",
+              explanation: "Massiv metodlari:\n• map() — har bir elementni o'zgartirib yangi massiv tuzadi\n• filter() — shartga moslarini ajratadi\n• reduce() — jami yig'indini hisoblaydi",
+              code: `const narxlar = [100, 200, 300];
+const jami = narxlar.reduce((s, x) => s + x, 0);
+console.log("Jami:", jami);`,
+              output: `Jami: 600`,
+              tip: "Savatdagi kiyimlarning umumiy summasini hisoblashda reduce() eng zo'r vosita."
+            },
+            {
+              id: 10, module: "1-bo'lim: JS Asoslari", title: "10. Shartlar va Sikllar",
+              summary: "if/else, for va forEach",
+              explanation: "Shartlar qaror qabul qilish, sikllar esa ro'yxat elementlarini birma-bir ko'rib chiqish uchun ishlatiladi.",
+              code: `const tovarlar = ["Futbolka", "Shim"];
+tovarlar.forEach((nom) => console.log("Tovar:", nom));`,
+              output: `Tovar: Futbolka
+Tovar: Shim`,
+              tip: "forEach() oddiy for sikliga qaraganda o'qilishi osonroq."
+            },
+            {
+              id: 11, module: "2-bo'lim: DOM va Asinxron JS", title: "11. DOM Kirish (HTML DOM)",
+              summary: "document.getElementById va querySelector",
+              explanation: "JS HTML elementlarini DOM orqali topadi va boshqaradi. querySelector('.element') yoki querySelector('.klass') ishlatiladi.",
+              code: `const sarlavha = document.querySelector(".shop-title");
+console.log(sarlavha.textContent);`,
+              output: `Sarlavha matni konsolga chiqadi`,
+              tip: "querySelectorAll() bir nechta elementni birdan tanlash uchun ishlatiladi."
+            },
+            {
+              id: 12, module: "2-bo'lim: DOM va Asinxron JS", title: "12. DOM O'zgartirish",
+              summary: "textContent, innerHTML va classList",
+              explanation: "Element matnini textContent bilan, HTML ichini innerHTML bilan, CSS klassini esa classList.toggle('active') bilan o'zgartiramiz.",
+              code: `document.querySelector(".cart-count").textContent = "3";`,
+              output: `Ekrandagi savat soni 3 ga o'zgaradi`,
+              tip: "Oddiy matn qo'yishda xavfsizlik uchun har doim textContent ishlating."
+            },
+            {
+              id: 13, module: "2-bo'lim: DOM va Asinxron JS", title: "13. Hodisalar (Events)",
+              summary: "addEventListener('click', ...) va input",
+              explanation: "Tugma bosilishi (click), matn yozilishi (input) yoki forma yuborilishi (submit) addEventListener orqali ushlanadi.",
+              code: `btn.addEventListener("click", () => {
+  console.log("Tugma bosildi!");
+});`,
+              output: `Tugma bosilganda konsolga xabar chiqadi`,
+              tip: "HTML da onclick yozgandan ko'ra JS da addEventListener ishlatish toza kod beradi."
+            },
+            {
+              id: 14, module: "2-bo'lim: DOM va Asinxron JS", title: "14. Formalar bilan Ishlash",
+              summary: "e.preventDefault() va .value olish",
+              explanation: "Forma yuborilganda sahifa yangilanib ketmasligi uchun e.preventDefault() chaqiriladi, qiymatlar esa input.value dan olinadi.",
+              code: `form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  console.log(nameInput.value.trim());
+});`,
+              output: `Sahifa yangilanmasdan ism olinadi`,
+              tip: ".trim() matn boshi va oxiridagi ortiqcha bo'shliqlarni tozalaydi."
+            },
+            {
+              id: 15, module: "2-bo'lim: DOM va Asinxron JS", title: "15. LocalStorage (Saqlash)",
+              summary: "localStorage.setItem va getItem",
+              explanation: "Foydalanuvchi sahifani yangilaganda ham savatchadagi kiyimlar o'chib ketmasligi uchun ularni localStorage da saqlaymiz.",
+              code: `localStorage.setItem("savat", JSON.stringify(["Shim"]));
+const data = JSON.parse(localStorage.getItem("savat"));`,
+              output: `Savat ma'lumoti brauzerda saqlanib qoladi`,
+              tip: "localStorage faqat matn saqlaydi, shuning uchun JSON.stringify kerak."
+            },
+            {
+              id: 16, module: "2-bo'lim: DOM va Asinxron JS", title: "16. JSON Formati",
+              summary: "JSON.stringify() va JSON.parse()",
+              explanation: "Frontend (JS) va Backend (Python) o'zaro ma'lumot almashganda JSON formatidan foydalanadi.",
+              code: `const obj = { ism: "Umar", narx: 150000 };
+const jsonMatn = JSON.stringify(obj);
+console.log(jsonMatn);`,
+              output: `{"ism":"Umar","narx":150000}`,
+              tip: "Python da bu ma'lumot request.json() orqali dict ga aylanadi."
+            },
+            {
+              id: 17, module: "2-bo'lim: DOM va Asinxron JS", title: "17. Vaqt Funksiyalari",
+              summary: "setTimeout va setInterval",
+              explanation: "setTimeout bir marta kutib ishlaydi (masalan, xabarnomani 3 soniyadan keyin yashirish), setInterval esa har soniyada takrorlanadi (taymer).",
+              code: `setTimeout(() => {
+  console.log("3 soniya o'tdi!");
+}, 3000);`,
+              output: `3 soniyadan keyin xabar chiqadi`,
+              tip: "3000 millisekund = 3 soniya."
+            },
+            {
+              id: 18, module: "2-bo'lim: DOM va Asinxron JS", title: "18. Async / Await va Try / Catch",
+              summary: "Asinxron so'rovlar va xatolarni ushlash",
+              explanation: "Serverdan javob kutishda async funksiya ichida await ishlatiladi. Tarmoq uzilib qolsa dastur to'xtamasligi uchun try/catch yoziladi.",
+              code: `async function yukla() {
+  try {
+    console.log("So'rov ketdi...");
+  } catch (err) {
+    console.log("Xato:", err);
+  }
+}`,
+              output: `So'rov ketdi...`,
+              tip: "Har doim await ni try { ... } catch (err) { ... } ichiga oling."
+            },
+            {
+              id: 19, module: "2-bo'lim: DOM va Asinxron JS", title: "19. Fetch API (Serverga So'rov)",
+              summary: "fetch() orqali GET va POST so'rovlar",
+              explanation: "fetch() yordamida HTML/JS saytdan Python serverga buyurtma ma'lumotini yuboramiz.",
+              code: `const javob = await fetch("https://api.example.com/order", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ ism: "Ali" })
+});`,
+              output: `Serverga JSON ma'lumot yuboriladi`,
+              tip: "POST so'rovda headers da Content-Type: application/json ko'rsatish shart."
+            },
+            {
+              id: 20, module: "2-bo'lim: DOM va Asinxron JS", title: "20. JS Yakuniy Takrorlash",
+              summary: "Kiyim do'koni mantiqini 0 dan yozishga tayyorgarlik",
+              explanation: "Endi barcha JS bilimlarimiz jamlandi! Keyingi 5 ta darsda ModaShop kiyim do'konining to'liq interaktiv mantiqini (katalog, filtr, savat, botga buyurtma) 0 dan yozamiz.",
+              code: `// Reja: 1. Tovarlar bazasi -> 2. Filtr -> 3. Savat -> 4. Botga yuborish`,
+              output: `Startapga tayyormiz!`,
+              tip: "Har bir qator izohlarini diqqat bilan o'qib chiqing."
+            },
+
+            // 3-BO'LIM: STARTAP LOYIHA (KIYIM DO'KONI JS MANTIQI 0 DAN)
+            {
+              id: 21, module: "3-bo'lim: Startap (Kiyim Do'koni JS)", title: "21. Startap 1-qadam: Katalog Bazasi va Chizish",
+              summary: "Kiyimlar massividan HTML kartalarni avtomatik yasash",
+              explanation: "Har bir kiyimni HTML ga qo'lda yozmasdan, JS massivida saqlaymiz va .map() yordamida ekranga avtomatik chiqaramiz.",
+              code: `// Do'kondagi barcha kiyimlar ro'yxati (bazasi)
+const tovarlar = [
+  { id: 1, nom: "Oversize Futbolka", turi: "erkak", narx: 120000 },
+  { id: 2, nom: "Klassik Kostyum", turi: "erkak", narx: 650000 },
+  { id: 3, nom: "Bahorgi Palto", turi: "ayol", narx: 480000 }
+];
+
+// Ro'yxatni HTML kartalarga aylantirib ekranga chiqaruvchi funksiya
+function katalogniChiz(royxat) {
+  const box = document.querySelector(".catalog"); // Katalog konteynerini topadi
+  box.innerHTML = royxat.map((t) => \`
+    <div class="product">
+      <h3>\${t.nom}</h3>
+      <p>\${t.narx.toLocaleString()} so'm</p>
+      <button onclick="savatgaQosh(\${t.id})">Savatga</button>
+    </div>
+  \`).join(""); // Massivni bitta HTML matnga birlashtiradi
+}`,
+              output: `3 ta kiyim kartasi avtomatik ekranda paydo bo'ladi`,
+              tip: "toLocaleString() sonni 120 000 ko'rinishida chiroyli ajratib beradi."
+            },
+            {
+              id: 22, module: "3-bo'lim: Startap (Kiyim Do'koni JS)", title: "22. Startap 2-qadam: Qidiruv va Filtr",
+              summary: "Nomi va turi bo'yicha kiyimlarni saralash",
+              explanation: "Xaridor qidiruv maydoniga yozganda yoki 'Erkaklar' / 'Ayollar' tugmasini bosganda .filter() yordamida mos kiyimlarni darhol ajratib ko'rsatamiz.",
+              code: `// Qidiruv matni va kategoriya bo'yicha saralovchi funksiya
+function sarala(qidiruvMatni, kategoriya) {
+  const natija = tovarlar.filter((t) => {
+    // Kategoriya "hammasi" bo'lsa yoki tovar turiga teng bo'lsa o'tadi
+    const turMos = kategoriya === "hammasi" || t.turi === kategoriya;
+    // Tovar nomi qidiruv matnini o'z ichiga olganini tekshiradi
+    const nomMos = t.nom.toLowerCase().includes(qidiruvMatni.toLowerCase());
+    return turMos && nomMos;
+  });
+  katalogniChiz(natija); // Faqat topilgan kiyimlarni qayta chizadi
+}`,
+              output: `Qidiruv yozilganda katalog bir zumda yangilanadi`,
+              tip: "Ikkala tomonni .toLowerCase() qilsangiz, katta-kichik harf farq qilmaydi."
+            },
+            {
+              id: 23, module: "3-bo'lim: Startap (Kiyim Do'koni JS)", title: "23. Startap 3-qadam: Savat (Cart) va Saqlash",
+              summary: "Savatga qo'shish, summa hisoblash va localStorage",
+              explanation: "Xaridor 'Savatga' tugmasini bosganda tovar savatga tushadi, jami summa hisoblanadi va brauzer xotirasida saqlanadi.",
+              code: `// Avval saqlangan savatni yuklaymiz (bo'lmasa bo'sh massiv)
+let savat = JSON.parse(localStorage.getItem("modashop_savat") || "[]");
+
+function savatgaQosh(tovarId) {
+  const topilgan = tovarlar.find((t) => t.id === tovarId); // ID bo'yicha topadi
+  if (!topilgan) return;
+  savat.push(topilgan); // Savat massiviga qo'shadi
+  // Sahifa yangilansa ham o'chmasligi uchun saqlaymiz
+  localStorage.setItem("modashop_savat", JSON.stringify(savat));
+  // Jami summani hisoblaymiz
+  const jami = savat.reduce((sum, item) => sum + item.narx, 0);
+  console.log("Soni:", savat.length, "Jami:", jami);
+}`,
+              output: `Soni: 1 Jami: 120000 (va xotirada saqlanadi)`,
+              tip: "find() massivdan shartga mos kelgan birinchi obyektni qaytaradi."
+            },
+            {
+              id: 24, module: "3-bo'lim: Startap (Kiyim Do'koni JS)", title: "24. Startap 4-qadam: Botga Buyurtma Yuborish",
+              summary: "async/await fetch() bilan Python botga uzatish",
+              explanation: "Xaridor buyurtma formasini tasdiqlaganda, savat bo'sh emasligini tekshiramiz va JSON ma'lumotni Python serverga (u esa Telegram botga) yuboramiz.",
+              code: `async function buyurtmaYubor(ism, telefon) {
+  if (savat.length === 0) return console.log("Avval kiyim tanlang!"); // Bo'sh savatni tekshiradi
+  // Yuboriladigan ma'lumot paketi
+  const payload = {
+    ism: ism,
+    telefon: telefon,
+    mahsulot: savat.map((x) => x.nom).join(", "),
+    narx: savat.reduce((s, x) => s + x.narx, 0)
+  };
+  try {
+    // Python serverdagi /order manziliga POST so'rov yuboradi
+    const res = await fetch("https://sizning-server.uz/order", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    if (res.ok) {
+      savat = []; // Buyurtma ketgach savatni tozalaydi
+      localStorage.removeItem("modashop_savat");
+    }
+  } catch (err) { console.log("Aloqa xatosi:", err); }
+}`,
+              output: `Buyurtma Python server orqali Telegram botga yetkaziladi`,
+              tip: "Buyurtma muvaffaqiyatli ketgach savatni tozalashni unutmang."
+            },
+            {
+              id: 25, module: "3-bo'lim: Startap (Kiyim Do'koni JS)", title: "25. Startap 5-qadam: To'liq Tizim Arxitekturasi",
+              summary: "HTML + CSS + JS + Python Bot birgalikda",
+              explanation: "Tabriklaymiz! Endi sizda to'liq tizim bor:\n1) HTML — do'kon tuzilmasi va forma\n2) CSS — zamonaviy dizayn va mobil moslashuv\n3) JavaScript — katalog, filtr, savat va fetch() so'rovi\n4) Python (31-dars) — so'rovni qabul qilib Telegram botga xabar yuborish!",
+              code: `// 1. Mijoz HTML+CSS saytda kiyim tanlaydi
+// 2. JS savatga yig'ib fetch() bilan POST /order qiladi
+// 3. Python aiohttp qabul qilib aiogram orqali Telegramga yozadi!`,
+              output: `To'liq Full-Stack Kiyim Do'koni va Telegram Bot tayyor!`,
+              tip: "Endi siz istalgan onlayn do'kon saytini 0 dan yasab Telegram botga ulay olasiz."
+            }
+          ]
+        },
+
+        dart: {
+          name: "Dart & Mobil Startap",
+          codeLabel: "Dart kod namunasi",
+          lessons: [
+            {
+              id: 1, module: "1-bo'lim: Dart Asoslari", title: "1. Dart Kirish (Dart Intro)",
+              summary: "Dart nima va Flutter mobil ilovalardagi o'rni",
+              explanation: "Dart — Google tomonidan yaratilgan, asosan Flutter yordamida bitta koddan ham iPhone (iOS), ham Android ilovalar yasash uchun ishlatiladigan tezkor dasturlash tili.",
+              code: `void main() {
+  print("Salom, Dart va Flutter!");
+}`,
+              output: `Salom, Dart va Flutter!`,
+              tip: "Dart sintaksisi C, Java va JavaScript ga juda o'xshash, shuning uchun o'rganish oson."
+            },
+            {
+              id: 2, module: "1-bo'lim: Dart Asoslari", title: "2. Boshlash (main va print)",
+              summary: "Dasturning kirish nuqtasi va nuqta-vergul",
+              explanation: "Har bir Dart dasturi void main() funksiyasidan boshlanadi. Har bir buyruq oxirida nuqta-vergul (;) qo'yilishi shart.",
+              code: `void main() {
+  String ism = "Umar";
+  print("Xush kelibsiz, \$ism!");
+}`,
+              output: `Xush kelibsiz, Umar!`,
+              tip: "Dart da matn ichiga o'zgaruvchi qo'yish uchun \$ism yoki \${ifoda} ishlatiladi."
+            },
+            {
+              id: 3, module: "1-bo'lim: Dart Asoslari", title: "3. O'zgaruvchilar (var, final, const)",
+              summary: "var, final va const orasidagi farq",
+              explanation: "• var — turi avtomatik aniqlanadi, qiymati o'zgaradi.\n• final — dastur ishlayotganda 1 marta qiymat oladi va o'zgarmaydi.\n• const — oldindan ma'lum o'zgarmas qiymat.",
+              code: `void main() {
+  var yosh = 20;
+  final hozir = DateTime.now();
+  const pi = 3.14;
+  print("\$yosh | \$pi");
+}`,
+              output: `20 | 3.14`,
+              tip: "O'zgarmaydigan qiymatlar uchun doimo final yoki const ishlating."
+            },
+            {
+              id: 4, module: "1-bo'lim: Dart Asoslari", title: "4. Ma'lumot Turlari",
+              summary: "int, double, String, bool va dynamic",
+              explanation: "Dart qat'iy tiplangan til: int (butun son), double (kasr son), String (matn), bool (true/false).",
+              code: `void main() {
+  int soni = 3;
+  double narx = 120.5;
+  bool mavjud = true;
+  print("\$soni dona, \$narx, \$mavjud");
+}`,
+              output: `3 dona, 120.5, true`,
+              tip: "num turi ham int, ham double ni qabul qila oladi."
+            },
+            {
+              id: 5, module: "1-bo'lim: Dart Asoslari", title: "5. Null Safety (? va ??)",
+              summary: "Bo'sh (null) qiymat xatolaridan himoya",
+              explanation: "Dart da o'zgaruvchi odatda null bo'la olmaydi. Agar bo'sh bo'lishi mumkin bo'lsa tur oxiriga ? qo'yiladi (String?). ?? esa agar null bo'lsa standart qiymat beradi.",
+              code: `void main() {
+  String? chegirmaKodi;
+  print(chegirmaKodi ?? "Kod kiritilmagan");
+}`,
+              output: `Kod kiritilmagan`,
+              tip: "Null Safety ilova kutilmaganda yopilib ketishining (crash) oldini oladi."
+            },
+            {
+              id: 6, module: "1-bo'lim: Dart Asoslari", title: "6. Shart Operatorlari (if & switch)",
+              summary: "if, else if, switch va ternar (? :)",
+              explanation: "Shartlarga qarab qaror qabul qilish C va JavaScript bilan bir xil ishlaydi.",
+              code: `void main() {
+  int ball = 92;
+  String natija = ball >= 90 ? "A'lo" : "Yaxshi";
+  print(natija);
+}`,
+              output: `A'lo`,
+              tip: "Qisqa shartlar uchun (shart ? ha : yoq) ternar operatori juda qulay."
+            },
+            {
+              id: 7, module: "1-bo'lim: Dart Asoslari", title: "7. Sikllar (for, while, forEach)",
+              summary: "Takrorlanuvchi amallar va ro'yxat aylanish",
+              explanation: "for, while va ro'yxatlar uchun for (var x in royxat) sikllari ishlatiladi.",
+              code: `void main() {
+  var kiyimlar = ["Futbolka", "Kurtka"];
+  for (var k in kiyimlar) {
+    print("Kiyim: \$k");
+  }
+}`,
+              output: `Kiyim: Futbolka\nKiyim: Kurtka`,
+              tip: "for-in sikli ro'yxat elementlarini o'qishda eng sodda usuldir."
+            },
+            {
+              id: 8, module: "1-bo'lim: Dart Asoslari", title: "8. Funksiyalar va Nomlangan Parametrlar",
+              summary: "=> qisqa funksiya va {required ...}",
+              explanation: "Flutter/Dart da parametrlar {required String nom, int soni = 1} ko'rinishida nom bilan uzatiladi — bu kodni juda tushunarli qiladi.",
+              code: `void salom({required String ism}) => print("Salom, \$ism!");
+void main() {
+  salom(ism: "Ali");
+}`,
+              output: `Salom, Ali!`,
+              tip: "required so'zi ushbu parametrni albatta berish shartligini bildiradi."
+            },
+            {
+              id: 9, module: "1-bo'lim: Dart Asoslari", title: "9. To'plamlar (List, Set, Map)",
+              summary: "List<String>, Map<String, dynamic> va where()",
+              explanation: "List — ro'yxat, Set — takrorlanmas to'plam, Map — kalit-qiymat lug'ati (Python dict kabi).",
+              code: `void main() {
+  Map<String, dynamic> tovar = {"nom": "Shim", "narx": 220000};
+  print("\${tovar['nom']} - \${tovar['narx']} so'm");
+}`,
+              output: `Shim - 220000 so'm`,
+              tip: "API dan keladigan JSON ma'lumotlar Dart da Map<String, dynamic> bo'lib tushadi."
+            },
+            {
+              id: 10, module: "1-bo'lim: Dart Asoslari", title: "10. Klasslar va OOP (Class & Constructor)",
+              summary: "class, this.nom va merosxo'rlik",
+              explanation: "Dart to'liq obyektga yo'naltirilgan til. Konstruktorda Kiyim(this.nom, this.narx); deb qisqa yozish mumkin.",
+              code: `class Kiyim {
+  String nom;
+  int narx;
+  Kiyim(this.nom, this.narx);
+}
+void main() {
+  var k = Kiyim("Kepka", 65000);
+  print("\${k.nom}: \${k.narx}");
+}`,
+              output: `Kepka: 65000`,
+              tip: "Dart da obyekt yaratishda new so'zini yozish shart emas."
+            },
+            {
+              id: 11, module: "2-bo'lim: Asinxron Dart va API", title: "11. Future va Async / Await",
+              summary: "Serverdan ma'lumot kutish (Future<T>)",
+              explanation: "Internetdan ma'lumot kelishini kutishda Future ishlatiladi. Funksiya async bo'lib, kutish joyiga await qo'yiladi.",
+              code: `Future<String> yukla() async {
+  await Future.delayed(Duration(seconds: 1));
+  return "Ma'lumot keldi!";
+}
+void main() async {
+  print(await yukla());
+}`,
+              output: `Ma'lumot keldi!`,
+              tip: "Flutter da tugma bosilganda API ga so'rov yuborish aynan async/await bilan qilinadi."
+            },
+            {
+              id: 12, module: "2-bo'lim: Asinxron Dart va API", title: "12. Try / Catch (Xatolar Boshqaruvi)",
+              summary: "Tarmoq uzilganda ilovani saqlab qolish",
+              explanation: "try blokida xavfli kodni bajaramiz, xato chiqsa catch (e) ushlab oladi.",
+              code: `void main() {
+  try {
+    int x = int.parse("abc");
+  } catch (e) {
+    print("Xato ushlandi: Noto'g'ri son!");
+  }
+}`,
+              output: `Xato ushlandi: Noto'g'ri son!`,
+              tip: "Foydalanuvchi kiritgan ma'lumotni o'zgartirishda har doim try/catch ishlating."
+            },
+            {
+              id: 13, module: "2-bo'lim: Asinxron Dart va API", title: "13. JSON bilan Ishlash (dart:convert)",
+              summary: "jsonEncode() va jsonDecode()",
+              explanation: "Serverga ma'lumot yuborishda Map ni jsonEncode() bilan matnga, kelganda esa jsonDecode() bilan Map ga aylantiramiz.",
+              code: `import 'dart:convert';
+void main() {
+  var data = {"ism": "Bobur", "summa": 150000};
+  String jsonStr = jsonEncode(data);
+  print(jsonStr);
+}`,
+              output: `{"ism":"Bobur","summa":150000}`,
+              tip: "import 'dart:convert'; Dart ning ichki kutubxonasi — alohida o'rnatish shart emas."
+            },
+            {
+              id: 14, module: "2-bo'lim: Asinxron Dart va API", title: "14. Enum va Holatlar",
+              summary: "Buyurtma holatlarini enum bilan boshqarish",
+              explanation: "enum yordamida buyurtma holatlarini (kutilmoqda, tasdiqlandi, yetkazildi) xatosiz boshqaramiz.",
+              code: `enum Holat { kutilmoqda, tasdiqlandi, bekor }
+void main() {
+  Holat h = Holat.tasdiqlandi;
+  print(h.name);
+}`,
+              output: `tasdiqlandi`,
+              tip: "enum matn yozishda harf xatosi qilishning oldini oladi."
+            },
+            {
+              id: 15, module: "2-bo'lim: Asinxron Dart va API", title: "15. Dart Yakuniy Takrorlash",
+              summary: "Mobil ilova startapiga tayyorgarlik",
+              explanation: "Endi barcha Dart bilimlarimiz tayyor! Keyingi 5 ta darsda ModaShop kiyim do'koni mobil ilovasining to'liq Dart mantiqini 0 dan oxirigacha yozamiz.",
+              code: `// Startap: 1. Model -> 2. Katalog -> 3. Savat -> 4. Botga yuborish -> 5. Yakun`,
+              output: `Mobil startapga tayyormiz!`,
+              tip: "Ushbu kodlar to'g'ridan-to'g'ri Flutter ilovasida ham ishlaydi."
+            },
+
+            // 3-BO'LIM: STARTAP LOYIHA (DART MOBIL ENGINE 0 DAN)
+            {
+              id: 16, module: "3-bo'lim: Startap (ModaShop Dart 0 dan)", title: "16. Startap 1-qadam: Kiyim Modeli (Class & JSON)",
+              summary: "Kiyim obyekti va JSON ga o'tkazish metodi",
+              explanation: "Mobil ilovada har bir kiyimni aniq turlar bilan saqlash uchun Kiyim model klassini va toJson() metodini yozamiz.",
+              code: `// Har bir kiyim mahsuloti uchun model klassi
+class Kiyim {
+  final int id;          // Mahsulotning noyob raqami
+  final String nom;      // Kiyim nomi
+  final String kategoriya; // "erkak" yoki "ayol"
+  final int narx;        // Narxi (so'mda)
+
+  // Konstruktor: barcha maydonlar majburiy (required)
+  Kiyim({required this.id, required this.nom, required this.kategoriya, required this.narx});
+
+  // Serverga yuborish uchun obyektni Map (JSON) ga aylantiradi
+  Map<String, dynamic> toJson() => {"id": id, "nom": nom, "narx": narx};
+}
+
+void main() {
+  var k = Kiyim(id: 1, nom: "Hoodie", kategoriya: "erkak", narx: 240000);
+  print(k.toJson());     // Ekranga JSON ko'rinishida chiqaradi
+}`,
+              output: `{id: 1, nom: Hoodie, narx: 240000}`,
+              tip: "final maydonlar obyekt ma'lumotlari tasodifan o'zgarib ketishidan himoya qiladi."
+            },
+            {
+              id: 17, module: "3-bo'lim: Startap (ModaShop Dart 0 dan)", title: "17. Startap 2-qadam: Katalog va Qidiruv Servisi",
+              summary: "where() yordamida kiyimlarni filtrlash",
+              explanation: "Foydalanuvchi ilovada qidiruv yozganda yoki kategoriya tanlaganda mos kiyimlarni ajratib beruvchi KatalogServisi klassini yaratamiz.",
+              code: `class KatalogServisi {
+  // Do'kondagi kiyimlar ro'yxati
+  final List<Map<String, dynamic>> tovarlar = [
+    {"nom": "Oversize Futbolka", "tur": "erkak", "narx": 120000},
+    {"nom": "Bahorgi Palto", "tur": "ayol", "narx": 480000}
+  ];
+
+  // Nomi bo'yicha qidiruvchi metod
+  List<Map<String, dynamic>> qidir(String matn) {
+    return tovarlar.where((t) {
+      // Kichik harfga o'tkazib, qidiruv matni borligini tekshiradi
+      return t["nom"].toString().toLowerCase().contains(matn.toLowerCase());
+    }).toList();         // Natijani List ga aylantiradi
+  }
+}
+
+void main() {
+  var servis = KatalogServisi();
+  print(servis.qidir("palto"));
+}`,
+              output: `[{nom: Bahorgi Palto, tur: ayol, narx: 480000}]`,
+              tip: "where() metodi JavaScript dagi filter() bilan bir xil vazifani bajaradi."
+            },
+            {
+              id: 18, module: "3-bo'lim: Startap (ModaShop Dart 0 dan)", title: "18. Startap 3-qadam: Savat (Cart) Boshqaruvi",
+              summary: "Kiyim qo'shish va fold() bilan jami summani hisoblash",
+              explanation: "Xaridor tanlagan kiyimlarni saqlash va umumiy narxni hisoblash uchun Savat klassini yozamiz.",
+              code: `class Savat {
+  final List<Map<String, dynamic>> _elementlar = []; // Yashirin savat ro'yxati
+
+  void qosh(String nom, int narx) {
+    _elementlar.add({"nom": nom, "narx": narx});   // Yangi tovar qo'shadi
+  }
+
+  // fold() yordamida barcha narxlar yig'indisini 0 dan boshlab hisoblaydi
+  int get jamiSumma => _elementlar.fold(0, (sum, item) => sum + (item["narx"] as int));
+  int get soni => _elementlar.length;
+}
+
+void main() {
+  var s = Savat();
+  s.qosh("Futbolka", 120000);
+  s.qosh("Kurtka", 350000);
+  print("Soni: \${s.soni}, Jami: \${s.jamiSumma} so'm");
+}`,
+              output: `Soni: 2, Jami: 470000 so'm`,
+              tip: "Dart da o'zgaruvchi nomi _ bilan boshlansa, u faqat shu fayl ichida ko'rinadi (private)."
+            },
+            {
+              id: 19, module: "3-bo'lim: Startap (ModaShop Dart 0 dan)", title: "19. Startap 4-qadam: Buyurtmani Python Botga Yuborish",
+              summary: "dart:io HttpClient orqali POST /order so'rovi",
+              explanation: "Endi mobil ilovadan mijoz buyurtma berganda, uni Python serverimizdagi /order manziliga yuborib Telegram botga xabar jo'natamiz.",
+              code: `import 'dart:convert';
+import 'dart:io';
+
+// Buyurtmani Python serverga yuboruvchi asinxron funksiya
+Future<void> buyurtmaYubor(String ism, String tel, int summa) async {
+  final client = HttpClient();                     // HTTP mijoz yaratadi
+  try {
+    final req = await client.postUrl(Uri.parse("https://sizning-server.uz/order"));
+    req.headers.contentType = ContentType.json;    // JSON yuborishini bildiradi
+    // Ma'lumotlarni JSON matniga o'girib so'rovga yozadi
+    req.write(jsonEncode({"ism": ism, "telefon": tel, "mahsulot": "Kiyim", "narx": summa}));
+    final res = await req.close();                 // So'rovni yuborib javob kutadi
+    print("Server javob kodi: \${res.statusCode}");
+  } catch (e) {
+    print("Tarmoq xatosi: \$e");                   // Internet bo'lmasa xatoni ushlaydi
+  } finally {
+    client.close();                                // Resursni yopadi
+  }
+}`,
+              output: `Server javob kodi: 200 (Telegram botga xabar ketadi)`,
+              tip: "Flutter ilovalarida buning o'rniga qisqaroq http yoki dio paketidan ham foydalanish mumkin."
+            },
+            {
+              id: 20, module: "3-bo'lim: Startap (ModaShop Dart 0 dan)", title: "20. Startap 5-qadam: Yakuniy Mobil Arxitektura",
+              summary: "Flutter UI + Dart Engine + Python Bot ulanishi",
+              explanation: "Tabriklaymiz! Endi sizda Dart tilida 0 dan yozilgan to'liq mobil do'kon dvigateli bor: Kiyim modeli, Katalog qidiruvi, Savat hisoblagichi va Python Telegram Botga buyurtma yuborish funksiyasi.",
+              code: `// 1. Kiyim modeli -> 2. Katalog qidiruvi -> 3. Savat -> 4. POST /order -> Telegram Bot!`,
+              output: `ModaShop Dart Mobil Engine to'liq tayyor!`,
+              tip: "Keyingi bosqichda ushbu Dart klasslarini to'g'ridan-to'g'ri Flutter widgetlariga ulab APK/iOS ilova chiqarasiz."
+            }
+          ]
+        }
+      };
+
+      const VSCODE_GUIDES = {
+        en: [
+          {
+            step: "1-qadam",
+            title: "Loyiha papkasini VS Code da ochish",
+            desc: "dars_bot.zip arxivini kompyuterga oching (Extract). VS Code da <b>File → Open Folder...</b> ni bosib <b>dars_bot</b> papkasini tanlang.",
+            cmd: ""
+          },
+          {
+            step: "2-qadam",
+            title: "Python va C/C++ kengaytmalarini (Extensions) o'rnatish",
+            desc: "Chap paneldagi <b>Extensions</b> (Ctrl+Shift+X) ga kirib <b>Python</b> va <b>C/C++</b> (Microsoft) ni qidirib <b>Install</b> bosing.",
+            cmd: ""
+          },
+          {
+            step: "3-qadam",
+            title: "Terminalni ochib kutubxonalarni o'rnatish",
+            desc: "<b>Terminal → New Terminal</b> ni bosing va quyidagi buyruqni tering:",
+            cmd: "pip install -r requirements.txt"
+          },
+          {
+            step: "4-qadam",
+            title: ".env faylini sozlash va botni ishga tushirish",
+            desc: "<b>Explorer</b> da <b>.env.example</b> dan <b>.env</b> yarating, token va ruxsatlarni kiriting, so'ng terminalda ishga tushiring:",
+            cmd: "python bot.py"
+          }
+        ],
+        ru: [
+          {
+            step: "1-qadam",
+            title: "Loyiha papkasini VS Code da ochish",
+            desc: "dars_bot.zip arxivini kompyuterga oching (Распаковать). VS Code da <b>Файл → Открыть папку...</b> ni bosib <b>dars_bot</b> papkasini tanlang.",
+            cmd: ""
+          },
+          {
+            step: "2-qadam",
+            title: "Python va C/C++ kengaytmalarini (Расширения) o'rnatish",
+            desc: "Chap paneldagi <b>Расширения</b> (Ctrl+Shift+X) ga kirib <b>Python</b> va <b>C/C++</b> (Microsoft) ni qidirib <b>Установить</b> bosing.",
+            cmd: ""
+          },
+          {
+            step: "3-qadam",
+            title: "Terminalni ochib kutubxonalarni o'rnatish",
+            desc: "<b>Терминал → Новый терминал</b> ni bosing va quyidagi buyruqni tering:",
+            cmd: "pip install -r requirements.txt"
+          },
+          {
+            step: "4-qadam",
+            title: ".env faylini sozlash va botni ishga tushirish",
+            desc: "<b>Проводник</b> da <b>.env.example</b> dan <b>.env</b> yarating, token va ruxsatlarni kiriting, so'ng terminalda ishga tushiring:",
+            cmd: "python bot.py"
+          }
+        ]
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return { completed: { c: [], python: [], html: [], css: [], js: [], dart: [] }, focusMinutes: 0, activeCourse: 'c', vscodeLang: 'en' };
+          const p = JSON.parse(raw);
+          return {
+            completed: {
+              c: Array.isArray(p?.completed?.c) ? p.completed.c : [],
+              python: Array.isArray(p?.completed?.python) ? p.completed.python : [],
+              html: Array.isArray(p?.completed?.html) ? p.completed.html : [],
+              css: Array.isArray(p?.completed?.css) ? p.completed.css : [],
+              js: Array.isArray(p?.completed?.js) ? p.completed.js : [],
+              dart: Array.isArray(p?.completed?.dart) ? p.completed.dart : []
+            },
+            focusMinutes: Number(p.focusMinutes) || 0,
+            activeCourse: ['c', 'python', 'html', 'css', 'js', 'dart'].includes(p.activeCourse) ? p.activeCourse : 'c',
+            vscodeLang: p.vscodeLang === 'ru' ? 'ru' : 'en'
+          };
+        } catch (e) {
+          return { completed: { c: [], python: [], html: [], css: [], js: [], dart: [] }, focusMinutes: 0, activeCourse: 'c', vscodeLang: 'en' };
+        }
+      }
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      const state = loadState();
+      let currentFilter = 'all';
+      let searchQuery = '';
+      let activeLessonId = null;
+      let vscodeOpen = false;
+
+      // Timer state
+      let presetMinutes = 25;
+      let remainingSeconds = 25 * 60;
+      let timerInterval = null;
+
+      // Telegram WebApp
+      const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+      if (tg) {
+        try {
+          tg.ready();
+          tg.expand();
+          const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
+          if (user && user.first_name) {
+            document.getElementById('userGreeting').textContent = `Salom, ${user.first_name}! Dasturlash tillari`;
+          }
+        } catch (e) {}
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.classList.remove('hidden');
+        clearTimeout(toast._t);
+        toast._t = setTimeout(() => toast.classList.add('hidden'), 2200);
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast('Nusxalandi!')).catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showToast('Nusxalandi!'); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function switchTab(tabName) {
+        document.querySelectorAll('.tab-panel').forEach((el) => el.classList.add('hidden'));
+        const activePanel = document.getElementById(`tab-${tabName}`);
+        if (activePanel) activePanel.classList.remove('hidden');
+        document.querySelectorAll('.nav-pill').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.tab === tabName);
+        });
+      }
+
+      function isDone(courseKey, id) {
+        return state.completed[courseKey].includes(id);
+      }
+
+      function renderStats() {
+        const totalC = COURSES.c.lessons.length;
+        const totalPy = COURSES.python.lessons.length;
+        const totalHtml = COURSES.html.lessons.length;
+        const totalCss = COURSES.css.lessons.length;
+        const totalJs = COURSES.js.lessons.length;
+        const totalDart = COURSES.dart.lessons.length;
+        const doneC = state.completed.c.length;
+        const donePy = state.completed.python.length;
+        const doneHtml = state.completed.html.length;
+        const doneCss = state.completed.css.length;
+        const doneJs = state.completed.js.length;
+        const doneDart = state.completed.dart.length;
+        const total = totalC + totalPy + totalHtml + totalCss + totalJs + totalDart;
+        const done = doneC + donePy + doneHtml + doneCss + doneJs + doneDart;
+        const pct = Math.round((done / total) * 100);
+
+        document.getElementById('statTotalLessons').textContent = total;
+        document.getElementById('statDoneLessons').textContent = done;
+        document.getElementById('statFocusMinutes').innerHTML = `${state.focusMinutes} <span class="text-xs font-normal text-slate-400">daq</span>`;
+        document.getElementById('overallProgressPct').textContent = `${pct}%`;
+        document.getElementById('overallProgressBar').style.width = `${pct}%`;
+
+        document.getElementById('homeCProgress').textContent = `${doneC} / ${totalC} dars`;
+        document.getElementById('homePyProgress').textContent = `${donePy} / ${totalPy} dars`;
+        document.getElementById('homeHtmlProgress').textContent = `${doneHtml} / ${totalHtml} dars`;
+        document.getElementById('homeCssProgress').textContent = `${doneCss} / ${totalCss} dars`;
+        document.getElementById('homeJsProgress').textContent = `${doneJs} / ${totalJs} dars`;
+        document.getElementById('homeDartProgress').textContent = `${doneDart} / ${totalDart} dars`;
+        document.getElementById('tabCSub').textContent = `${doneC} / ${totalC}`;
+        document.getElementById('tabPySub').textContent = `${donePy} / ${totalPy}`;
+        document.getElementById('tabHtmlSub').textContent = `${doneHtml} / ${totalHtml}`;
+        document.getElementById('tabCssSub').textContent = `${doneCss} / ${totalCss}`;
+        document.getElementById('tabJsSub').textContent = `${doneJs} / ${totalJs}`;
+        document.getElementById('tabDartSub').textContent = `${doneDart} / ${totalDart}`;
+
+        const cur = state.activeCourse;
+        const curLessons = COURSES[cur].lessons;
+        const nextL = curLessons.find((l) => !isDone(cur, l.id)) || curLessons[0];
+        const prefixMap = { c: 'C', python: 'Python', html: 'HTML', css: 'CSS', js: 'JS', dart: 'Dart' };
+        const prefix = prefixMap[cur] || 'C';
+        document.getElementById('continueLessonLabel').textContent = `${prefix}: ${nextL.id}-dars`;
+      }
+
+      function renderCourseButtons() {
+        document.querySelectorAll('.course-select-btn').forEach((btn) => {
+          const active = btn.dataset.courseBtn === state.activeCourse;
+          btn.classList.toggle('border-emerald-500', active);
+          btn.classList.toggle('bg-emerald-500/10', active);
+          btn.classList.toggle('border-slate-700/50', !active);
+        });
+      }
+
+      function renderLessons() {
+        renderCourseButtons();
+        const cKey = state.activeCourse;
+        const lessons = COURSES[cKey].lessons;
+        const container = document.getElementById('lessonsContainer');
+
+        const filtered = lessons.filter((l) => {
+          const done = isDone(cKey, l.id);
+          if (currentFilter === 'pending' && done) return false;
+          if (currentFilter === 'done' && !done) return false;
+          if (searchQuery) {
+            const q = searchQuery.toLowerCase();
+            return l.title.toLowerCase().includes(q) || l.summary.toLowerCase().includes(q);
+          }
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          container.innerHTML = `
+            <div class="glass-panel rounded-2xl p-8 text-center text-sm text-slate-400">
+              Tanlangan filtr yoki qidiruv bo'yicha dars topilmadi.
+            </div>
+          `;
+          return;
+        }
+
+        const modules = [...new Set(filtered.map((l) => l.module))];
+        container.innerHTML = modules.map((mod) => {
+          const modLessons = filtered.filter((l) => l.module === mod);
+          return `
+            <div class="space-y-2.5">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-400 px-1">${escapeHtml(mod)}</h3>
+              <div class="space-y-2">
+                ${modLessons.map((l) => {
+                  const done = isDone(cKey, l.id);
+                  return `
+                    <div class="glass-panel rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3 hover:border-emerald-500/35 transition">
+                      <button type="button" data-action="open-lesson" data-id="${l.id}" class="flex-1 text-left min-w-0">
+                        <h4 class="text-sm font-semibold ${done ? 'text-slate-400' : 'text-white'} truncate">${escapeHtml(l.title)}</h4>
+                        <p class="text-xs text-slate-400 mt-0.5 truncate">${escapeHtml(l.summary)}</p>
+                      </button>
+                      <button type="button" data-action="toggle-done" data-id="${l.id}"
+                        class="w-7 h-7 rounded-lg border flex items-center justify-center shrink-0 transition ${
+                          done
+                            ? 'bg-emerald-500 border-emerald-500 text-slate-950'
+                            : 'border-slate-600 hover:border-emerald-400 text-transparent'
+                        }" aria-label="Dars holatini belgilash">
+                        <i data-lucide="check" class="w-4 h-4"></i>
+                      </button>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        }).join('');
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function renderVSCodeGuide() {
+        const lang = state.vscodeLang;
+        document.querySelectorAll('.vscode-lang-btn').forEach((btn) => {
+          const active = btn.dataset.vscodeLang === lang;
+          btn.classList.toggle('bg-emerald-500', active);
+          btn.classList.toggle('text-slate-950', active);
+          btn.classList.toggle('text-slate-300', !active);
+        });
+
+        const steps = VSCODE_GUIDES[lang];
+        const container = document.getElementById('vscodeStepsContainer');
+        container.innerHTML = steps.map((s, idx) => `
+          <div class="rounded-xl p-3.5 bg-slate-900/80 border border-slate-800 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-block px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[11px] font-bold">${s.step}</span>
+              ${s.cmd ? `
+                <button type="button" data-action="copy-vs-cmd" data-idx="${idx}"
+                  class="inline-flex items-center gap-1 text-xs font-medium text-emerald-400 hover:text-emerald-300 transition">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                  <span>Nusxalash</span>
+                </button>
+              ` : ''}
+            </div>
+            <h4 class="text-xs sm:text-sm font-bold text-white">${s.title}</h4>
+            <p class="text-xs text-slate-300 leading-relaxed">${s.desc}</p>
+            ${s.cmd ? `<pre class="p-2.5 rounded-lg bg-slate-950 border border-slate-800 text-xs text-emerald-300 overflow-x-auto">${escapeHtml(s.cmd)}</pre>` : ''}
+          </div>
+        `).join('');
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function openLessonModal(id) {
+        const course = COURSES[state.activeCourse];
+        const lesson = course.lessons.find((l) => l.id === id);
+        if (!lesson) return;
+        activeLessonId = id;
+
+        document.getElementById('modalModuleBadge').textContent = `${course.name} • ${lesson.module}`;
+        document.getElementById('modalLessonTitle').textContent = lesson.title;
+        document.getElementById('modalExplanation').textContent = lesson.explanation;
+        document.getElementById('modalCodeLangLabel').textContent = course.codeLabel;
+        document.getElementById('modalCode').textContent = lesson.code;
+        document.getElementById('modalOutput').textContent = lesson.output;
+        document.getElementById('modalTip').textContent = lesson.tip;
+
+        updateModalButtons();
+        const modal = document.getElementById('lessonModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.getElementById('modalBodyScroll').scrollTop = 0;
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function updateModalButtons() {
+        const cKey = state.activeCourse;
+        const done = isDone(cKey, activeLessonId);
+        const btn = document.getElementById('modalToggleDoneBtn');
+        if (done) {
+          btn.className = 'inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 transition';
+          btn.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4"></i><span>Tugatilgan</span>`;
+        } else {
+          btn.className = 'inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-white transition';
+          btn.innerHTML = `<i data-lucide="circle" class="w-4 h-4"></i><span>Tugatildi deb belgilash</span>`;
+        }
+        document.getElementById('modalPrevBtn').disabled = activeLessonId <= 1;
+        document.getElementById('modalNextBtn').disabled = activeLessonId >= COURSES[cKey].lessons.length;
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function closeLessonModal() {
+        const modal = document.getElementById('lessonModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      function toggleLessonDone(id) {
+        const cKey = state.activeCourse;
+        if (isDone(cKey, id)) {
+          state.completed[cKey] = state.completed[cKey].filter((x) => x !== id);
+        } else {
+          state.completed[cKey].push(id);
+          showToast(`${id}-dars tugatildi!`);
+        }
+        saveState();
+        renderStats();
+        renderLessons();
+        if (activeLessonId === id) updateModalButtons();
+      }
+
+      // Timer
+      function updateTimerUI() {
+        const mins = String(Math.floor(remainingSeconds / 60)).padStart(2, '0');
+        const secs = String(remainingSeconds % 60).padStart(2, '0');
+        document.getElementById('timerDisplay').textContent = `${mins}:${secs}`;
+        const total = presetMinutes * 60;
+        document.getElementById('timerRing').style.strokeDashoffset = CIRCUMFERENCE * (1 - remainingSeconds / total);
+      }
+
+      function stopTimer() {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        document.getElementById('timerToggleBtn').innerHTML = `<i data-lucide="play" class="w-4 h-4"></i><span>Boshlash</span>`;
+        document.getElementById('timerStatusLabel').textContent = "To'xtatildi";
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function toggleTimer() {
+        if (timerInterval) { stopTimer(); return; }
+        document.getElementById('timerToggleBtn').innerHTML = `<i data-lucide="pause" class="w-4 h-4"></i><span>Pauza</span>`;
+        document.getElementById('timerStatusLabel').textContent = 'Fokus jarayonida...';
+        if (window.lucide) lucide.createIcons();
+
+        timerInterval = setInterval(() => {
+          if (remainingSeconds > 0) {
+            remainingSeconds -= 1;
+            updateTimerUI();
+          } else {
+            stopTimer();
+            state.focusMinutes += presetMinutes;
+            saveState();
+            renderStats();
+            remainingSeconds = presetMinutes * 60;
+            updateTimerUI();
+            document.getElementById('timerStatusLabel').textContent = 'Sessiya yakunlandi!';
+            showToast(`+${presetMinutes} daqiqa fokus qo'shildi!`);
+          }
+        }, 1000);
+      }
+
+      // Events
+      document.querySelectorAll('.nav-pill').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      document.getElementById('continueLessonBtn').addEventListener('click', () => {
+        const cur = state.activeCourse;
+        const lessons = COURSES[cur].lessons;
+        const nextL = lessons.find((l) => !isDone(cur, l.id)) || lessons[0];
+        openLessonModal(nextL.id);
+      });
+
+      document.querySelectorAll('.course-select-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.activeCourse = btn.dataset.courseBtn;
+          saveState();
+          renderStats();
+          renderLessons();
+        });
+      });
+
+      document.getElementById('toggleVscodePanelBtn').addEventListener('click', () => {
+        vscodeOpen = !vscodeOpen;
+        document.getElementById('vscodePanelBody').classList.toggle('hidden', !vscodeOpen);
+        document.getElementById('vscodeChevron').style.transform = vscodeOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+      });
+
+      document.querySelectorAll('.vscode-lang-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.vscodeLang = btn.dataset.vscodeLang;
+          saveState();
+          renderVSCodeGuide();
+        });
+      });
+
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentFilter = btn.dataset.filter;
+          document.querySelectorAll('.filter-btn').forEach((b) => {
+            const active = b.dataset.filter === currentFilter;
+            b.classList.toggle('bg-emerald-500', active);
+            b.classList.toggle('text-slate-950', active);
+            b.classList.toggle('text-slate-300', !active);
+          });
+          renderLessons();
+        });
+      });
+
+      document.getElementById('lessonSearchInput').addEventListener('input', (e) => {
+        searchQuery = e.target.value.trim();
+        renderLessons();
+      });
+
+      document.addEventListener('click', (e) => {
+        const el = e.target.closest('[data-action]');
+        if (!el) return;
+        const action = el.dataset.action;
+        if (action === 'open-lesson') openLessonModal(Number(el.dataset.id));
+        else if (action === 'toggle-done') toggleLessonDone(Number(el.dataset.id));
+        else if (action === 'open-course') {
+          state.activeCourse = el.dataset.course;
+          saveState();
+          switchTab('lessons');
+          renderStats();
+          renderLessons();
+        } else if (action === 'copy-vs-cmd') {
+          const item = VSCODE_GUIDES[state.vscodeLang][Number(el.dataset.idx)];
+          if (item && item.cmd) copyText(item.cmd);
+        }
+      });
+
+      document.getElementById('closeLessonModalBtn').addEventListener('click', closeLessonModal);
+      document.getElementById('lessonModal').addEventListener('click', (e) => {
+        if (e.target.id === 'lessonModal') closeLessonModal();
+      });
+      document.getElementById('copyCodeBtn').addEventListener('click', () => {
+        const lesson = COURSES[state.activeCourse].lessons.find((l) => l.id === activeLessonId);
+        if (lesson) copyText(lesson.code);
+      });
+      document.getElementById('modalToggleDoneBtn').addEventListener('click', () => toggleLessonDone(activeLessonId));
+      document.getElementById('modalPrevBtn').addEventListener('click', () => {
+        if (activeLessonId > 1) openLessonModal(activeLessonId - 1);
+      });
+      document.getElementById('modalNextBtn').addEventListener('click', () => {
+        if (activeLessonId < COURSES[state.activeCourse].lessons.length) openLessonModal(activeLessonId + 1);
+      });
+
+      document.getElementById('timerToggleBtn').addEventListener('click', toggleTimer);
+      document.getElementById('timerResetBtn').addEventListener('click', () => {
+        stopTimer();
+        remainingSeconds = presetMinutes * 60;
+        updateTimerUI();
+        document.getElementById('timerStatusLabel').textContent = 'Boshlashga tayyor';
+      });
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          stopTimer();
+          presetMinutes = Number(btn.dataset.minutes);
+          remainingSeconds = presetMinutes * 60;
+          document.querySelectorAll('.preset-btn').forEach((b) => {
+            const active = Number(b.dataset.minutes) === presetMinutes;
+            b.classList.toggle('bg-emerald-500', active);
+            b.classList.toggle('text-slate-950', active);
+            b.classList.toggle('text-slate-300', !active);
+          });
+          updateTimerUI();
+          document.getElementById('timerStatusLabel').textContent = 'Boshlashga tayyor';
+        });
+      });
+
+      // Init
+      renderStats();
+      renderLessons();
+      renderVSCodeGuide();
+      updateTimerUI();
+      if (window.lucide) lucide.createIcons();
+    })();
+  </script>
+</body>
+</html>
